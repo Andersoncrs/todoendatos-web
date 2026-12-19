@@ -3,10 +3,12 @@ import * as entrypoint from "./src/worker.ts" with { type: "cf-worker" };
 
 export default defineConfig({
   worker: {
-    name: "todoendatos",
+    name: "todoendatos-web",
     entrypoint,
     compatibilityDate: "2026-12-19",
     compatibilityFlags: ["nodejs_compat"],
+    domains: ["todoendatos.com"],
+    previewUrls: true,
     assets: {
       htmlHandling: "auto-trailing-slash",
       notFoundHandling: "404-page",
