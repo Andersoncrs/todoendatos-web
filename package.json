@@ -1,0 +1,22 @@
+{
+  "name": "todoendatos",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "cf dev",
+    "build": "cf build",
+    "typecheck": "tsc --noEmit",
+    "deploy": "cf deploy",
+    "deploy:dry": "cf deploy --dry-run"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "^2.2.0",
+    "@fontsource-variable/jetbrains-mono": "^5.3.1",
+    "@fontsource-variable/plus-jakarta-sans": "^5.3.1",
+    "@tailwindcss/vite": "^4.3.5",
+    "cf": "^1.2.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.4"
+  }
+}

@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>todoendatos.com — Portafolio Interactivo de Ciencia de Datos, Machine Learning y Deep Learning</title>
+  <meta name="description" content="Portafolio y laboratorio interactivo en español sobre Ciencia de Datos, Machine Learning y Deep Learning. Prácticas interactivas, arquitecturas neuronales y modelos reproducibles por Anderson Camilo Rodríguez Salvador." />
+  <meta name="author" content="Anderson Camilo Rodríguez Salvador" />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#0a1118" />
+  <link rel="canonical" href="https://todoendatos.com/" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:site_name" content="todoendatos.com" />
+  <meta property="og:title" content="todoendatos.com — Portafolio Interactivo de Ciencia de Datos, Machine Learning y Deep Learning" />
+  <meta property="og:description" content="Portafolio y laboratorio interactivo en español sobre Ciencia de Datos, Machine Learning y Deep Learning. Arquitecturas neuronales, fundamentos matemáticos y prácticas reproducibles." />
+  <meta property="og:url" content="https://todoendatos.com/" />
+  <meta property="og:image" content="https://todoendatos.com/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="todoendatos.com — Portafolio Interactivo de Ciencia de Datos, Machine Learning y Deep Learning" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="todoendatos.com — Portafolio Interactivo de Ciencia de Datos, Machine Learning y Deep Learning" />
+  <meta name="twitter:description" content="Portafolio y laboratorio interactivo en español sobre Ciencia de Datos, Machine Learning y Deep Learning." />
+  <meta name="twitter:image" content="https://todoendatos.com/og-image.jpg" />
+
+  <!-- Favicons & Web App Manifest -->
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+
+  <!-- Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "todoendatos.com",
+      "alternateName": "TodoEnDatos",
+      "url": "https://todoendatos.com/",
+      "inLanguage": "es",
+      "description": "Portafolio y laboratorio interactivo de Ciencia de Datos, Machine Learning y Deep Learning.",
+      "author": {
+        "@type": "Person",
+        "name": "Anderson Camilo Rodríguez Salvador"
+      }
+    }
+  </script>
+
+  <!-- Analítica Umami (first-party proxy) -->
+  <script defer src="/stats/script.js" data-website-id="8be8ffb4-0418-4e24-a907-45c1058d2ec3" data-host-url="/stats"></script>
+</head>
+<body class="antialiased selection:bg-[#18bc9c]/30 selection:text-[#2ee6c5]">
+
+  <!-- Fondo interactivo: red neuronal con ola de predicción única -->
+  <canvas id="neural-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-0" aria-hidden="true"></canvas>
+
+  <!-- Header -->
+  <header class="sticky top-0 z-40 nav-glass">
+    <div class="max-w-[1160px] mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex items-center">
+      <a href="/" class="inline-flex items-center gap-3 group rounded-lg">
+        <picture class="shrink-0 block transition-transform duration-300 group-hover:scale-105">
+          <source srcset="/brand/td-monogram-dark.webp" type="image/webp" />
+          <img
+            src="/brand/td-monogram-dark.png"
+            alt="Monograma TD de todoendatos.com"
+            width="316"
+            height="192"
+            class="h-9 sm:h-10 w-auto block"
+            decoding="async"
+            fetchpriority="high"
+          />
+        </picture>
+        <div class="leading-tight">
+          <div class="text-lg sm:text-xl tracking-tight text-[#f0f6fc]">
+            <span class="font-extrabold">todo</span><span class="font-light">en</span><span class="font-extrabold">datos</span><span class="font-light text-[#18bc9c]">.com</span>
+          </div>
+          <div class="font-mono text-[9px] tracking-[0.22em] text-[#9fb3c8] uppercase">
+            Data Science &amp; Machine Learning
+          </div>
+        </div>
+      </a>
+    </div>
+  </header>
+
+  <!-- Contenido principal -->
+  <main class="relative z-10 flex-1 w-full">
+    <div class="max-w-[1160px] mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-12 sm:pt-11 sm:pb-16">
+
+      <h1 class="sr-only">todoendatos.com — Portafolio interactivo de Ciencia de Datos, Machine Learning y Deep Learning</h1>
+
+      <!-- Distintivo superior -->
+      <div class="mb-7 sm:mb-9">
+        <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-[rgba(20,32,46,0.78)] border border-[rgba(24,188,156,0.22)] backdrop-blur-md shadow-lg shadow-black/25">
+          <span class="relative flex h-2.5 w-2.5 pulse-dot" aria-hidden="true">
+            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#18bc9c]"></span>
+          </span>
+          <span class="font-mono text-[11px] sm:text-xs tracking-wider font-semibold text-[#2ee6c5] uppercase">
+            Ciencia de Datos · Machine Learning y Deep Learning
+          </span>
+        </div>
+      </div>
+
+      <!-- Cuadrícula de prácticas interactivas -->
+      <section aria-label="Prácticas interactivas y modelos" class="projects-grid">
+
+        <!-- Tarjeta 1: Red Convolucional LeNet-5 -->
+        <article class="glass-card project-card rounded-2xl overflow-hidden flex flex-col">
+
+          <!-- Ilustración técnica SVG de la arquitectura LeNet-5 -->
+          <div class="relative bg-[#091119] border-b border-[rgba(24,188,156,0.16)] p-4 overflow-hidden">
+            <svg viewBox="0 0 360 165" class="w-full h-auto block" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagrama arquitectónico de LeNet-5">
+              <defs>
+                <pattern id="bp-grid" width="18" height="18" patternUnits="userSpaceOnUse">
+                  <path d="M 18 0 L 0 0 0 18" fill="none" stroke="rgba(24,188,156,0.07)" stroke-width="0.8"/>
+                </pattern>
+                <linearGradient id="teal-flow" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#18bc9c" stop-opacity="0.25"/>
+                  <stop offset="50%" stop-color="#2ee6c5" stop-opacity="0.85"/>
+                  <stop offset="100%" stop-color="#18bc9c" stop-opacity="0.4"/>
+                </linearGradient>
+              </defs>
+
+              <rect width="360" height="165" fill="url(#bp-grid)" rx="8"/>
+
+              <!-- Conexiones de flujo entre capas -->
+              <path d="M62 82 L88 82 M122 82 L144 82 M172 82 L194 82 M224 82 L246 82 M272 82 L292 82 M310 82 L326 82"
+                    stroke="url(#teal-flow)" stroke-width="1.3" stroke-dasharray="3 2"/>
+
+              <!-- Entrada 32x32 -->
+              <g>
+                <rect x="18" y="54" width="42" height="56" rx="4" fill="#122130" stroke="#9fb3c8" stroke-width="1.2"/>
+                <text x="39" y="87" text-anchor="middle" fill="#2ee6c5" font-family="'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, monospace" font-size="20" font-weight="700">5</text>
+                <text x="39" y="126" text-anchor="middle" fill="#9fb3c8" font-family="'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, monospace" font-size="8.5">32×32</text>
+                <text x="39" y="138" text-anchor="middle" fill="#6c8299" font-family="'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, monospace" font-size="7.5">Entrada</text>
+              </g>
+
+              <!-- C1: 6@28x28 -->
+              <g>
+                <rect x="84" y="48" width="30" height="44" rx="3" fill="#142838" stroke="#18bc9c" stroke-width="1" opacity="0.55"/>
+                <rect x="89" y="54" width="30" height="44" rx="3" fill="#142838" stroke="#18bc9c" stroke-width="1.1" opacity="0.78"/>
+                <rect x="94" y="60" width="30" height="44" rx="3" fill="#163244" stroke="#2ee6c5" stroke-width="1.3"/>
+                <text x="106" y="126" text-anchor="middle" fill="#2ee6c5" font-family="'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, monospace" font-size="8.5">C1</text>
+                <text x="106" y="138" text-anchor="middle" fill="#6c8299" font-family="'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, monospace" font-size="7.5">6@28²</text>
+              </g>
+
+              <!-- S2: 6@14x14 -->
+              <g>
+                <rect x="142" y="58" width="22" height="32" rx="3" fill="#122434" stroke="#18bc9c" stroke-width="1" opacity="0.65"/>
+                <rect x="147" y="64" width="22" height="32" rx="3" fill="#152d3e" stroke="#18bc9c" stroke-width="1.2"/>
+                <text x="156" y="126" text-anchor="middle" fill="#9fb3c8" font-family="'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, monospace" font-size="8.5">S2</text>
+                <text x="156" y="138" text-anchor="middle" fill="#6c8299" font-family="'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, monospace" font-size="7.5">6@14²</text>
+              </g>
+
+              <!-- C3: 16@10x10 -->
+              <g>
+                <rect x="190" y="54" width="20" height="30" rx="2.5" fill="#142838" stroke="#18bc9c" stroke-width="1" opacity="0.5"/>
+                <rect x="195" y="59" width="20" height="30" rx="2.5" fill="#142838" stroke="#18bc9c" stroke-width="1.1" opacity="0.78"/>
+                <rect x="200" y="64" width="20" height="30" rx="2.5" fill="#163244" stroke="#2ee6c5" stroke-width="1.3"/>
+                <text x="207" y="126" text-anchor="middle" fill="#2ee6c5" font-family="'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, monospace" font-size="8.5">C3</text>
+                <text x="207" y="138" text-anchor="middle" fill="#6c8299" font-family="'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, monospace" font-size="7.5">16@10²</text>
+              </g>
+
+              <!-- S4: 16@5x5 -->
+              <g>
+                <rect x="244" y="66" width="16" height="22" rx="2" fill="#122434" stroke="#18bc9c" stroke-width="1" opacity="0.65"/>
+                <rect x="249" y="70" width="16" height="22" rx="2" fill="#152d3e" stroke="#18bc9c" stroke-width="1.2"/>
+                <text x="255" y="126" text-anchor="middle" fill="#9fb3c8" font-family="'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, monospace" font-size="8.5">S4</text>
+                <text x="255" y="138" text-anchor="middle" fill="#6c8299" font-family="'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, monospace" font-size="7.5">16@5²</text>
+              </g>
+
+              <!-- Capas Densas C5 & F6 -->
+              <g>
+                <rect x="288" y="42" width="8" height="78" rx="4" fill="#163244" stroke="#18bc9c" stroke-width="1.2"/>
+                <rect x="304" y="52" width="8" height="58" rx="4" fill="#163244" stroke="#18bc9c" stroke-width="1.2"/>
+                <text x="300" y="138" text-anchor="middle" fill="#6c8299" font-family="'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, monospace" font-size="7.5">FC</text>
+              </g>
+
+              <!-- Salida 10 clases -->
+              <g>
+                <rect x="326" y="57" width="16" height="48" rx="8" fill="rgba(24,188,156,0.16)" stroke="#2ee6c5" stroke-width="1.4"/>
+                <circle cx="334" cy="67" r="2.2" fill="#6c8299"/>
+                <circle cx="334" cy="76" r="2.2" fill="#6c8299"/>
+                <circle cx="334" cy="85" r="3" fill="#2ee6c5"/>
+                <circle cx="334" cy="95" r="2.2" fill="#6c8299"/>
+                <text x="334" y="126" text-anchor="middle" fill="#2ee6c5" font-family="'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, monospace" font-size="8.5">Out</text>
+                <text x="334" y="138" text-anchor="middle" fill="#6c8299" font-family="'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, monospace" font-size="7.5">10</text>
+              </g>
+            </svg>
+          </div>
+
+          <!-- Cuerpo de la tarjeta -->
+          <div class="p-6 flex-1 flex flex-col justify-between space-y-5">
+            <div class="space-y-3.5">
+              <!-- Metadatos superiores -->
+              <div class="flex items-center justify-between gap-2 font-mono text-xs">
+                <span class="px-2.5 py-1 rounded-full bg-[#18bc9c]/14 text-[#2ee6c5] font-semibold">
+                  Deep Learning · CNN
+                </span>
+                <span class="text-[#9fb3c8] text-[11px] shrink-0">
+                  Visión · MNIST
+                </span>
+              </div>
+
+              <!-- Título -->
+              <h2 class="text-xl font-bold text-[#f0f6fc] leading-snug">
+                Red Convolucional LeNet-5
+              </h2>
+
+              <!-- Resumen enfocado a práctica interactiva -->
+              <p class="text-sm text-[#9fb3c8] leading-relaxed">
+                Explora de forma interactiva cómo funciona la arquitectura propuesta por Yann LeCun (1998) mediante filtros convolucionales 5×5, submuestreo espacial y pesos compartidos para reconocer dígitos manuscritos (MNIST).
+              </p>
+
+              <!-- Etiquetas tecnológicas -->
+              <div class="flex flex-wrap gap-2 pt-1">
+                <span class="font-mono text-[11px] px-2.5 py-0.5 rounded-md bg-[#0a1118]/70 border border-[#18bc9c]/20 text-[#9fb3c8]">CNN</span>
+                <span class="font-mono text-[11px] px-2.5 py-0.5 rounded-md bg-[#0a1118]/70 border border-[#18bc9c]/20 text-[#9fb3c8]">Conv2D</span>
+                <span class="font-mono text-[11px] px-2.5 py-0.5 rounded-md bg-[#0a1118]/70 border border-[#18bc9c]/20 text-[#9fb3c8]">MNIST</span>
+                <span class="font-mono text-[11px] px-2.5 py-0.5 rounded-md bg-[#0a1118]/70 border border-[#18bc9c]/20 text-[#9fb3c8]">Keras</span>
+              </div>
+            </div>
+
+            <!-- Pie de tarjeta informativo -->
+            <div class="pt-4 border-t border-[rgba(24,188,156,0.14)] flex items-center gap-2.5 font-mono text-xs text-[#9fb3c8]">
+              <span class="inline-flex h-2 w-2 rounded-full bg-[#18bc9c]/80 shrink-0" aria-hidden="true"></span>
+              <span>Próximamente · Práctica interactiva</span>
+            </div>
+          </div>
+        </article>
+
+      </section>
+    </div>
+  </main>
+
+  <!-- Footer minimalista -->
+  <footer class="relative z-10 border-t border-[rgba(24,188,156,0.16)] bg-[#0a1118]/80 backdrop-blur-md">
+    <div class="max-w-[1160px] mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col md:flex-row items-center justify-between gap-4 text-center md:text-left">
+      <div class="flex items-center gap-3">
+        <picture class="shrink-0 block">
+          <source srcset="/brand/td-monogram-dark.webp" type="image/webp" />
+          <img
+            src="/brand/td-monogram-dark.png"
+            alt=""
+            aria-hidden="true"
+            width="316"
+            height="192"
+            class="h-7 w-auto block"
+            loading="lazy"
+            decoding="async"
+          />
+        </picture>
+        <div class="text-base text-[#f0f6fc]">
+          <span class="font-extrabold">todo</span><span class="font-light">en</span><span class="font-extrabold">datos</span><span class="font-light text-[#18bc9c]">.com</span>
+        </div>
+      </div>
+
+      <p class="text-xs sm:text-sm text-[#9fb3c8]">
+        Portafolio y laboratorio interactivo de Ciencia de Datos, Machine Learning y Deep Learning.
+      </p>
+
+      <div class="font-mono text-xs text-[#6c8299]">
+        © 2026 todoendatos.com
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

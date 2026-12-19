@@ -1,0 +1,151 @@
+@import "tailwindcss";
+@import "@fontsource-variable/plus-jakarta-sans";
+@import "@fontsource-variable/jetbrains-mono";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans Variable", "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  --bg-deep-start: #0a1118;
+  --bg-deep-end: #121d29;
+  --brand-navy: #1a252f;
+  --surface-glass: rgba(20, 32, 46, 0.78);
+  --surface-solid: #111d2b;
+  --nav-glass: rgba(10, 17, 24, 0.8);
+  --border-subtle: rgba(24, 188, 156, 0.16);
+  --border-strong: rgba(24, 188, 156, 0.45);
+  --accent: #18bc9c;
+  --accent-bright: #2ee6c5;
+  --accent-glow: rgba(24, 188, 156, 0.25);
+  --accent-soft: rgba(24, 188, 156, 0.12);
+  --text-primary: #f0f6fc;
+  --text-secondary: #9fb3c8;
+  --text-muted: #6c8299;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    scrollbar-color: rgba(24, 188, 156, 0.3) #0a1118;
+    scrollbar-width: thin;
+  }
+
+  body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--bg-deep-start);
+    background-image:
+      radial-gradient(ellipse 80% 50% at 20% 10%, rgba(24, 188, 156, 0.08), transparent 60%),
+      radial-gradient(ellipse 70% 55% at 85% 85%, rgba(26, 37, 47, 0.65), transparent 65%),
+      linear-gradient(160deg, var(--bg-deep-start) 0%, var(--bg-deep-end) 100%);
+    background-attachment: fixed;
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-bright);
+    outline-offset: 2px;
+  }
+}
+
+/* Barra superior translúcida */
+.nav-glass {
+  background: var(--nav-glass);
+  border-bottom: 1px solid var(--border-subtle);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+/* Superficies y tarjetas glassmórficas */
+.glass-card {
+  background: var(--surface-glass);
+  border: 1px solid var(--border-subtle);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 22px 50px -24px rgba(0, 0, 0, 0.75);
+  transition:
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.28s ease,
+    box-shadow 0.28s ease;
+}
+
+.project-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--border-strong);
+  box-shadow:
+    0 24px 52px -22px rgba(24, 188, 156, 0.2),
+    0 0 0 1px rgba(24, 188, 156, 0.14);
+}
+
+/* Cuadrícula de prácticas preparada para escalar */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 380px));
+  gap: 1.75rem;
+}
+
+@media (max-width: 640px) {
+  .projects-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Pulso sutil para el indicador turquesa */
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.9;
+  }
+  70% {
+    transform: scale(2.15);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(2.15);
+    opacity: 0;
+  }
+}
+
+.pulse-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background-color: var(--accent);
+  animation: pulse-ring 2.4s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pulse-dot::after {
+    animation: none;
+    opacity: 0;
+  }
+
+  .project-card:hover {
+    transform: none;
+  }
+}
+
+/* Scrollbar sutil */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0a1118;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(24, 188, 156, 0.3);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(24, 188, 156, 0.5);
+}

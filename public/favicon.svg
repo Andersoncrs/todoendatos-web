@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <rect width="128" height="128" rx="28" fill="#0a1118"/>
+  <g fill="none" stroke="#f0f6fc" stroke-width="2.9" stroke-linecap="butt" stroke-linejoin="round">
+    <path d="M46.0 44.8H26.4a4.15 4.15 0 0 0 0 8.3h11.1v12.8"/>
+    <path d="M37.5 71.8v12.5a4.85 4.85 0 0 0 9.7 0v-5.7"/>
+    <path d="M47.2 72.4V53.1h9.6c5.1 0 6.2-8.3 11.4-8.3h12.8c4.6 0 8.9 1.4 12.5 3.8"/>
+    <path d="M63.55 53.2v12.0"/>
+    <path d="M63.55 70.6v14.4a3.9 3.9 0 0 0 3.9 3.9H81a22.05 22.05 0 0 0 15.8-37.3"/>
+    <path d="M71.6 59.3v-6.2h7.9a13.65 13.65 0 0 1 0 27.3h-7.9V67.1"/>
+  </g>
+  <g fill="none" stroke="#f0f6fc" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M23.3 61.5h5.1l5.8 6.1c1.3 1.0 3.1 0.9 5.2 0.6"/>
+    <path d="M27.0 68.5h11.0"/>
+  </g>
+  <g fill="#f0f6fc">
+    <circle cx="20.1" cy="61.5" r="1.2"/>
+    <circle cx="27.0" cy="68.5" r="1.95"/>
+    <circle cx="95.5" cy="38.5" r="1.95"/>
+    <circle cx="107.0" cy="49.0" r="1.95"/>
+  </g>
+  <g fill="none" stroke="#18bc9c" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M56.5 44.8h-2.8c-6.5 0-11.5 4.8-11.5 11.4v27.3"/>
+    <path d="M42.2 67.2c-4.2 0.2-6.8 2.2-12.0 8.3"/>
+    <path d="M47.2 75.5h8.8l8.8-8.8"/>
+    <path d="M55.0 67.5h7.6c3.2 0 6.2-1.8 9.0-4.5"/>
+    <path d="M80.4 84.6A17.8 17.8 0 0 0 91.5 53.0"/>
+    <path d="M91.5 53.0l14.2-14.0"/>
+    <path d="M95.5 49.0V40.3"/>
+    <path d="M95.5 49.0h9.7"/>
+  </g>
+  <g fill="#18bc9c">
+    <circle cx="26.1" cy="79.5" r="1.5"/>
+    <circle cx="30.1" cy="75.5" r="1.65"/>
+    <circle cx="42.2" cy="67.2" r="2.65"/>
+    <circle cx="42.2" cy="83.5" r="1.95"/>
+    <circle cx="56.5" cy="44.8" r="2.85"/>
+    <circle cx="55.0" cy="60.8" r="1.5"/>
+    <circle cx="55.0" cy="67.5" r="2.1"/>
+    <circle cx="47.2" cy="75.5" r="2.8"/>
+    <circle cx="56.0" cy="75.5" r="2.5"/>
+    <circle cx="71.6" cy="63.0" r="2.7"/>
+    <circle cx="80.2" cy="84.5" r="2.05"/>
+    <circle cx="97.5" cy="66.8" r="2.15"/>
+    <circle cx="91.5" cy="53.0" r="2.35"/>
+    <circle cx="105.7" cy="39.0" r="1.95"/>
+  </g>
+</svg>

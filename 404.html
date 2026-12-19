@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>404 · Página no encontrada — todoendatos.com</title>
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#0a1118" />
+
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+</head>
+<body class="antialiased selection:bg-[#18bc9c]/30 selection:text-[#2ee6c5]">
+
+  <canvas id="neural-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-0" aria-hidden="true"></canvas>
+
+  <header class="sticky top-0 z-40 nav-glass">
+    <div class="max-w-[1160px] mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex items-center">
+      <a href="/" class="inline-flex items-center gap-3 group rounded-lg">
+        <picture class="shrink-0 block transition-transform duration-300 group-hover:scale-105">
+          <source srcset="/brand/td-monogram-dark.webp" type="image/webp" />
+          <img
+            src="/brand/td-monogram-dark.png"
+            alt="Monograma TD de todoendatos.com"
+            width="316"
+            height="192"
+            class="h-9 sm:h-10 w-auto block"
+            decoding="async"
+            fetchpriority="high"
+          />
+        </picture>
+        <div class="leading-tight">
+          <div class="text-lg sm:text-xl tracking-tight text-[#f0f6fc]">
+            <span class="font-extrabold">todo</span><span class="font-light">en</span><span class="font-extrabold">datos</span><span class="font-light text-[#18bc9c]">.com</span>
+          </div>
+          <div class="font-mono text-[9px] tracking-[0.22em] text-[#9fb3c8] uppercase">
+            Data Science &amp; Machine Learning
+          </div>
+        </div>
+      </a>
+    </div>
+  </header>
+
+  <main class="relative z-10 flex-1 w-full flex items-center justify-center px-4 sm:px-6 lg:px-8 py-16">
+    <section class="glass-card rounded-2xl max-w-md w-full p-8 sm:p-10 text-center space-y-6">
+      <div class="flex justify-center">
+        <picture class="block">
+          <source srcset="/brand/td-monogram-dark.webp" type="image/webp" />
+          <img
+            src="/brand/td-monogram-dark.png"
+            alt="Monograma TD de todoendatos.com"
+            width="316"
+            height="192"
+            class="h-12 w-auto block"
+            decoding="async"
+          />
+        </picture>
+      </div>
+
+      <div class="space-y-3">
+        <p class="font-mono text-xs uppercase tracking-[0.2em] text-[#2ee6c5] font-semibold">
+          Error 404
+        </p>
+        <h1 class="text-2xl sm:text-3xl font-extrabold text-[#f0f6fc] tracking-tight">
+          404 · Página no encontrada
+        </h1>
+        <p class="text-sm text-[#9fb3c8] leading-relaxed">
+          La dirección solicitada no existe o fue movida dentro del portafolio.
+        </p>
+      </div>
+
+      <div class="pt-2">
+        <a
+          href="/"
+          class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#18bc9c]/15 border border-[#18bc9c]/40 text-sm font-semibold text-[#2ee6c5] hover:bg-[#18bc9c]/25 hover:border-[#2ee6c5]/60 transition-colors"
+        >
+          <span aria-hidden="true">←</span>
+          <span>Volver a todoendatos.com</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="relative z-10 border-t border-[rgba(24,188,156,0.16)] bg-[#0a1118]/80 backdrop-blur-md">
+    <div class="max-w-[1160px] mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col md:flex-row items-center justify-between gap-4 text-center md:text-left">
+      <div class="flex items-center gap-3">
+        <picture class="shrink-0 block">
+          <source srcset="/brand/td-monogram-dark.webp" type="image/webp" />
+          <img
+            src="/brand/td-monogram-dark.png"
+            alt=""
+            aria-hidden="true"
+            width="316"
+            height="192"
+            class="h-7 w-auto block"
+            loading="lazy"
+            decoding="async"
+          />
+        </picture>
+        <div class="text-base text-[#f0f6fc]">
+          <span class="font-extrabold">todo</span><span class="font-light">en</span><span class="font-extrabold">datos</span><span class="font-light text-[#18bc9c]">.com</span>
+        </div>
+      </div>
+
+      <p class="text-xs sm:text-sm text-[#9fb3c8]">
+        Portafolio y laboratorio interactivo de Ciencia de Datos, Machine Learning y Deep Learning.
+      </p>
+
+      <div class="font-mono text-xs text-[#6c8299]">
+        © 2026 todoendatos.com
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

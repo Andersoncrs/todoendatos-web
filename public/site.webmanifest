@@ -1,0 +1,25 @@
+{
+  "name": "todoendatos.com",
+  "short_name": "TodoEnDatos",
+  "description": "Ciencia de Datos, Analítica, Machine Learning y Deep Learning por Anderson Camilo Rodríguez Salvador.",
+  "lang": "es",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0a1118",
+  "theme_color": "#0a1118",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
