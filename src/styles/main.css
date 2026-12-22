@@ -74,7 +74,8 @@
     box-shadow 0.28s ease;
 }
 
-.project-card:hover {
+.project-card:hover,
+.project-card:focus-visible {
   transform: translateY(-3px);
   border-color: var(--border-strong);
   box-shadow:
@@ -126,7 +127,8 @@
     opacity: 0;
   }
 
-  .project-card:hover {
+  .project-card:hover,
+  .project-card:focus-visible {
     transform: none;
   }
 }
@@ -148,4 +150,237 @@
 
 ::-webkit-scrollbar-thumb:hover {
   background: rgba(24, 188, 156, 0.5);
+}
+
+/* ============================================================
+   Laboratorio Interactivo LeNet-5 (/lenet-5/)
+   Cumplimiento estricto CSP (style-src 'self', cero inline styles)
+   ============================================================ */
+
+/* Superficie de dibujo tactil/puntero */
+.draw-surface {
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: crosshair;
+}
+
+.draw-stage {
+  background-color: #000000;
+  box-shadow:
+    inset 0 0 0 1px rgba(24, 188, 156, 0.28),
+    0 12px 28px -18px rgba(0, 0, 0, 0.85);
+  transition:
+    box-shadow 0.22s ease,
+    border-color 0.22s ease;
+}
+
+.draw-stage:hover,
+.draw-stage:focus-within {
+  box-shadow:
+    inset 0 0 0 1px rgba(46, 230, 197, 0.52),
+    0 0 0 3px rgba(24, 188, 156, 0.12);
+}
+
+/* Guia sutil de centrado 20x20 dentro de 28x28 (overlay externo al canvas) */
+.draw-guide {
+  pointer-events: none;
+  transition: opacity 0.24s ease;
+}
+
+.draw-guide-box {
+  inset: 14.2857%;
+  border: 1px dashed rgba(24, 188, 156, 0.22);
+}
+
+.draw-guide-axis-x {
+  left: 14.2857%;
+  right: 14.2857%;
+  top: 50%;
+  height: 1px;
+  background-color: rgba(24, 188, 156, 0.1);
+}
+
+.draw-guide-axis-y {
+  top: 14.2857%;
+  bottom: 14.2857%;
+  left: 50%;
+  width: 1px;
+  background-color: rgba(24, 188, 156, 0.1);
+}
+
+.draw-hint {
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.draw-stage.has-ink .draw-hint {
+  opacity: 0;
+  transform: scale(0.96);
+}
+
+.draw-stage.has-ink .draw-guide {
+  opacity: 0.45;
+}
+
+/* Lienzos pixel-perfect para kernels 5x5, vista 28x28 y mapas inferno */
+.pixel-canvas {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+/* Altura estable para el grafico de barras HiDPI 0-9 */
+.prob-chart-canvas {
+  width: 100%;
+  height: 248px;
+  display: block;
+}
+
+@media (min-width: 640px) {
+  .prob-chart-canvas {
+    height: 264px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .prob-chart-canvas {
+    height: 292px;
+  }
+}
+
+/* Barra cromatica de leyendas RdBu_r e inferno */
+.colormap-legend-bar {
+  width: 100%;
+  height: 10px;
+  display: block;
+}
+
+/* Tarjeta del numero predicho y animacion de revelacion */
+.prediction-card {
+  background: linear-gradient(160deg, rgba(11, 21, 32, 0.92) 0%, rgba(17, 29, 43, 0.84) 100%);
+  border: 1px solid rgba(24, 188, 156, 0.2);
+  transition:
+    border-color 0.28s ease,
+    box-shadow 0.28s ease,
+    background-color 0.28s ease;
+}
+
+.prediction-card.is-predicted {
+  border-color: rgba(46, 230, 197, 0.52);
+  box-shadow:
+    inset 0 0 28px -12px rgba(24, 188, 156, 0.26),
+    0 14px 30px -18px rgba(24, 188, 156, 0.4);
+}
+
+.prediction-digit {
+  color: var(--text-muted);
+  transition: color 0.22s ease, text-shadow 0.22s ease;
+}
+
+.prediction-card.is-predicted .prediction-digit {
+  color: var(--accent-bright);
+  text-shadow: 0 0 28px rgba(46, 230, 197, 0.38);
+}
+
+@keyframes prediction-pop-in {
+  0% {
+    opacity: 0.35;
+    transform: scale(0.76);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.prediction-card.prediction-pop .prediction-digit {
+  animation: prediction-pop-in 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Indicador de estado del modelo */
+.status-pill[data-state="loading"] .status-dot {
+  background-color: #fb9b06;
+}
+
+.status-pill[data-state="ready"] .status-dot {
+  background-color: var(--accent);
+}
+
+.status-pill[data-state="error"] {
+  border-color: rgba(239, 68, 68, 0.45);
+}
+
+.status-pill[data-state="error"] .status-dot {
+  background-color: #f87171;
+}
+
+/* Botones del laboratorio coherentes con la marca */
+.lenet-btn-clear {
+  background: rgba(24, 188, 156, 0.14);
+  border: 1px solid rgba(24, 188, 156, 0.4);
+  color: var(--accent-bright);
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.16s ease,
+    box-shadow 0.2s ease;
+}
+
+.lenet-btn-clear:hover {
+  background: rgba(24, 188, 156, 0.24);
+  border-color: rgba(46, 230, 197, 0.7);
+  box-shadow: 0 8px 20px -12px rgba(24, 188, 156, 0.55);
+}
+
+.lenet-btn-clear:active {
+  transform: translateY(1px);
+}
+
+/* Tarjetas internas de filtros y mapas */
+.lenet-tile {
+  background: rgba(9, 17, 25, 0.82);
+  border: 1px solid rgba(24, 188, 156, 0.16);
+  transition: border-color 0.2s ease;
+}
+
+.lenet-tile:hover {
+  border-color: rgba(46, 230, 197, 0.38);
+}
+
+/* Tabla tecnica compacta de arquitectura */
+.arch-table th {
+  color: var(--accent-bright);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.arch-table td {
+  white-space: nowrap;
+}
+
+.arch-table tbody tr {
+  border-top: 1px solid rgba(24, 188, 156, 0.12);
+}
+
+.arch-table tbody tr:hover {
+  background-color: rgba(24, 188, 156, 0.06);
+}
+
+.arch-table tfoot tr {
+  border-top: 1px solid rgba(24, 188, 156, 0.32);
+  background-color: rgba(24, 188, 156, 0.08);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .prediction-card.prediction-pop .prediction-digit {
+    animation: none;
+  }
+
+  .lenet-btn-clear:active {
+    transform: none;
+  }
 }

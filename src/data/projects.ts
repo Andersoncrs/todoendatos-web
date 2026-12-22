@@ -21,9 +21,10 @@ export const PROJECTS: readonly ProjectItem[] = [
     formatLabel: "Práctica interactiva",
     title: "Red Convolucional LeNet-5",
     summary:
-      "Explora de forma interactiva cómo funciona la arquitectura propuesta por Yann LeCun (1998) mediante filtros convolucionales 5×5, submuestreo espacial y pesos compartidos para reconocer dígitos manuscritos (MNIST).",
-    tags: ["CNN", "Conv2D", "MNIST", "Keras"],
-    status: "coming-soon",
-    statusLabel: "Próximamente · Práctica interactiva",
+      "Arquitectura pionera de Yann LeCun (1989–1998) que integró aprendizaje por gradientes de extremo a extremo y sentó el paradigma piramidal de las CNN modernas. Dibuja un dígito a mano alzada y explora sus 6 filtros, mapas de activación y predicciones reales en el navegador con TensorFlow.js.",
+    tags: ["CNN", "MNIST", "Keras 3", "TensorFlow.js"],
+    status: "available",
+    statusLabel: "Explorar práctica interactiva",
+    href: "/lenet-5/",
   },
 ];

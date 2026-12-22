@@ -109,128 +109,397 @@
       <section aria-label="Prácticas interactivas y modelos" class="projects-grid">
 
         <!-- Tarjeta 1: Red Convolucional LeNet-5 -->
-        <article class="glass-card project-card rounded-2xl overflow-hidden flex flex-col">
+        <article class="flex">
+          <a
+            href="/lenet-5/"
+            class="glass-card project-card group rounded-2xl overflow-hidden flex flex-col w-full"
+            aria-labelledby="lenet5-card-title"
+            aria-describedby="lenet5-card-desc"
+          >
 
-          <!-- Ilustración técnica SVG de la arquitectura LeNet-5 -->
-          <div class="relative bg-[#091119] border-b border-[rgba(24,188,156,0.16)] p-4 overflow-hidden">
-            <svg viewBox="0 0 360 165" class="w-full h-auto block" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagrama arquitectónico de LeNet-5">
-              <defs>
-                <pattern id="bp-grid" width="18" height="18" patternUnits="userSpaceOnUse">
-                  <path d="M 18 0 L 0 0 0 18" fill="none" stroke="rgba(24,188,156,0.07)" stroke-width="0.8"/>
-                </pattern>
-                <linearGradient id="teal-flow" x1="0%" y1="0%" x2="100%" y2="0%">
-                  <stop offset="0%" stop-color="#18bc9c" stop-opacity="0.25"/>
-                  <stop offset="50%" stop-color="#2ee6c5" stop-opacity="0.85"/>
-                  <stop offset="100%" stop-color="#18bc9c" stop-opacity="0.4"/>
-                </linearGradient>
-              </defs>
+            <!-- Ilustración técnica SVG del laboratorio interactivo LeNet-5 -->
+            <div class="relative bg-[#091119] border-b border-[rgba(24,188,156,0.16)] p-3.5 overflow-hidden">
+              <svg
+                viewBox="0 0 368 176"
+                class="w-full h-auto block font-mono"
+                xmlns="http://www.w3.org/2000/svg"
+                role="img"
+                aria-label="Flujo interactivo de LeNet-5: entrada manuscrita 28 por 28 con ventana 5 por 5, 6 filtros convolucionales y mapas de características inferno, compresión piramidal y salida Softmax de 0 a 9"
+              >
+                <defs>
+                  <!-- Cuadrícula blueprint sutil -->
+                  <pattern id="lenet-grid" width="16" height="16" patternUnits="userSpaceOnUse">
+                    <path d="M 16 0 L 0 0 0 16" fill="none" stroke="rgba(24,188,156,0.06)" stroke-width="0.75" />
+                  </pattern>
 
-              <rect width="360" height="165" fill="url(#bp-grid)" rx="8"/>
+                  <!-- Halos ambientales turquesa e inferno -->
+                  <radialGradient id="lenet-halo-teal" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#18bc9c" stop-opacity="0.16" />
+                    <stop offset="100%" stop-color="#18bc9c" stop-opacity="0" />
+                  </radialGradient>
+                  <radialGradient id="lenet-halo-inferno" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#a52c60" stop-opacity="0.22" />
+                    <stop offset="55%" stop-color="#fb9b06" stop-opacity="0.08" />
+                    <stop offset="100%" stop-color="#1b0c41" stop-opacity="0" />
+                  </radialGradient>
+                  <radialGradient id="lenet-halo-out" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#2ee6c5" stop-opacity="0.15" />
+                    <stop offset="100%" stop-color="#2ee6c5" stop-opacity="0" />
+                  </radialGradient>
 
-              <!-- Conexiones de flujo entre capas -->
-              <path d="M62 82 L88 82 M122 82 L144 82 M172 82 L194 82 M224 82 L246 82 M272 82 L292 82 M310 82 L326 82"
-                    stroke="url(#teal-flow)" stroke-width="1.3" stroke-dasharray="3 2"/>
+                  <!-- Trazo luminoso del dígito 2 -->
+                  <linearGradient id="lenet-digit-stroke" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#f0f6fc" />
+                    <stop offset="60%" stop-color="#c9fdf2" />
+                    <stop offset="100%" stop-color="#2ee6c5" />
+                  </linearGradient>
 
-              <!-- Entrada 32x32 -->
-              <g>
-                <rect x="18" y="54" width="42" height="56" rx="4" fill="#122130" stroke="#9fb3c8" stroke-width="1.2"/>
-                <text x="39" y="87" text-anchor="middle" fill="#2ee6c5" font-family="'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, monospace" font-size="20" font-weight="700">5</text>
-                <text x="39" y="126" text-anchor="middle" fill="#9fb3c8" font-family="'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, monospace" font-size="8.5">32×32</text>
-                <text x="39" y="138" text-anchor="middle" fill="#6c8299" font-family="'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, monospace" font-size="7.5">Entrada</text>
-              </g>
+                  <!-- Paleta inferno para mapas de características -->
+                  <linearGradient id="lenet-inferno-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#0d0721" />
+                    <stop offset="58%" stop-color="#1b0c41" />
+                    <stop offset="100%" stop-color="#3c0f54" />
+                  </linearGradient>
+                  <linearGradient id="lenet-inferno-border" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#a52c60" />
+                    <stop offset="58%" stop-color="#fb9b06" />
+                    <stop offset="100%" stop-color="#fcffa4" />
+                  </linearGradient>
+                  <linearGradient id="lenet-inferno-scale" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#1b0c41" />
+                    <stop offset="40%" stop-color="#a52c60" />
+                    <stop offset="76%" stop-color="#fb9b06" />
+                    <stop offset="100%" stop-color="#fcffa4" />
+                  </linearGradient>
 
-              <!-- C1: 6@28x28 -->
-              <g>
-                <rect x="84" y="48" width="30" height="44" rx="3" fill="#142838" stroke="#18bc9c" stroke-width="1" opacity="0.55"/>
-                <rect x="89" y="54" width="30" height="44" rx="3" fill="#142838" stroke="#18bc9c" stroke-width="1.1" opacity="0.78"/>
-                <rect x="94" y="60" width="30" height="44" rx="3" fill="#163244" stroke="#2ee6c5" stroke-width="1.3"/>
-                <text x="106" y="126" text-anchor="middle" fill="#2ee6c5" font-family="'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, monospace" font-size="8.5">C1</text>
-                <text x="106" y="138" text-anchor="middle" fill="#6c8299" font-family="'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, monospace" font-size="7.5">6@28²</text>
-              </g>
+                  <!-- Gradientes de flujo y barras -->
+                  <linearGradient id="lenet-flow-warm" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#fb9b06" stop-opacity="0.7" />
+                    <stop offset="100%" stop-color="#18bc9c" stop-opacity="0.65" />
+                  </linearGradient>
+                  <linearGradient id="lenet-flow-teal" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#18bc9c" stop-opacity="0.35" />
+                    <stop offset="100%" stop-color="#2ee6c5" stop-opacity="0.85" />
+                  </linearGradient>
+                  <linearGradient id="lenet-softmax-win" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#18bc9c" />
+                    <stop offset="100%" stop-color="#2ee6c5" />
+                  </linearGradient>
+                </defs>
 
-              <!-- S2: 6@14x14 -->
-              <g>
-                <rect x="142" y="58" width="22" height="32" rx="3" fill="#122434" stroke="#18bc9c" stroke-width="1" opacity="0.65"/>
-                <rect x="147" y="64" width="22" height="32" rx="3" fill="#152d3e" stroke="#18bc9c" stroke-width="1.2"/>
-                <text x="156" y="126" text-anchor="middle" fill="#9fb3c8" font-family="'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, monospace" font-size="8.5">S2</text>
-                <text x="156" y="138" text-anchor="middle" fill="#6c8299" font-family="'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, monospace" font-size="7.5">6@14²</text>
-              </g>
+                <!-- Fondo y halos suaves -->
+                <rect width="368" height="176" rx="10" fill="#091119" />
+                <rect width="368" height="176" rx="10" fill="url(#lenet-grid)" />
+                <ellipse cx="50" cy="78" rx="64" ry="54" fill="url(#lenet-halo-teal)" />
+                <ellipse cx="164" cy="78" rx="68" ry="58" fill="url(#lenet-halo-inferno)" />
+                <ellipse cx="322" cy="78" rx="54" ry="58" fill="url(#lenet-halo-out)" />
 
-              <!-- C3: 16@10x10 -->
-              <g>
-                <rect x="190" y="54" width="20" height="30" rx="2.5" fill="#142838" stroke="#18bc9c" stroke-width="1" opacity="0.5"/>
-                <rect x="195" y="59" width="20" height="30" rx="2.5" fill="#142838" stroke="#18bc9c" stroke-width="1.1" opacity="0.78"/>
-                <rect x="200" y="64" width="20" height="30" rx="2.5" fill="#163244" stroke="#2ee6c5" stroke-width="1.3"/>
-                <text x="207" y="126" text-anchor="middle" fill="#2ee6c5" font-family="'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, monospace" font-size="8.5">C3</text>
-                <text x="207" y="138" text-anchor="middle" fill="#6c8299" font-family="'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, monospace" font-size="7.5">16@10²</text>
-              </g>
+                <!-- Conectores fluidos entre etapas -->
+                <g fill="none">
+                  <!-- Filtros Conv-1 -> Mapas -->
+                  <path d="M 127 77 L 140 77" stroke="url(#lenet-flow-teal)" stroke-width="1.35" />
+                  <!-- Mapas -> Pool -->
+                  <path d="M 193 80 C 200 80, 203 77, 210 77" stroke="url(#lenet-flow-warm)" stroke-width="1.35" />
+                  <!-- Guía piramidal sutil (espacio ↓) -->
+                  <path d="M 195 61 L 256 69 M 195 103 L 256 85" stroke="#2ee6c5" stroke-opacity="0.16" stroke-width="0.85" stroke-dasharray="2 3" />
+                  <!-- Pool -> Conv2 -> FC1 -> FC2 -->
+                  <path d="M 231 77 L 237 77 M 257.5 77 L 265 77 M 270.5 77 L 275 77" stroke="url(#lenet-flow-teal)" stroke-width="1.25" />
+                  <!-- FC2 -> Softmax -->
+                  <path d="M 280.5 68 C 287 64, 288 58, 293 58" stroke="#2ee6c5" stroke-opacity="0.7" stroke-width="1.25" />
+                  <path d="M 280.5 77 C 286 77, 288 77, 293 77 M 280.5 86 C 287 90, 288 96, 293 96" stroke="#18bc9c" stroke-opacity="0.26" stroke-width="0.9" />
+                </g>
 
-              <!-- S4: 16@5x5 -->
-              <g>
-                <rect x="244" y="66" width="16" height="22" rx="2" fill="#122434" stroke="#18bc9c" stroke-width="1" opacity="0.65"/>
-                <rect x="249" y="70" width="16" height="22" rx="2" fill="#152d3e" stroke="#18bc9c" stroke-width="1.2"/>
-                <text x="255" y="126" text-anchor="middle" fill="#9fb3c8" font-family="'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, monospace" font-size="8.5">S4</text>
-                <text x="255" y="138" text-anchor="middle" fill="#6c8299" font-family="'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, monospace" font-size="7.5">16@5²</text>
-              </g>
+                <!-- ETAPA 1: Lienzo de entrada 28×28 con dígito manuscrito 2 y ventana 5×5 -->
+                <g>
+                  <rect x="15" y="44" width="66" height="66" rx="7" fill="#070d14" stroke="#18bc9c" stroke-opacity="0.42" stroke-width="1.1" />
+                  <!-- Retícula sutil de píxeles -->
+                  <path d="M 31.5 45 V 109 M 48 45 V 109 M 64.5 45 V 109 M 16 60.5 H 80 M 16 77 H 80 M 16 93.5 H 80" stroke="#9fb3c8" stroke-opacity="0.06" stroke-width="0.7" />
 
-              <!-- Capas Densas C5 & F6 -->
-              <g>
-                <rect x="288" y="42" width="8" height="78" rx="4" fill="#163244" stroke="#18bc9c" stroke-width="1.2"/>
-                <rect x="304" y="52" width="8" height="58" rx="4" fill="#163244" stroke="#18bc9c" stroke-width="1.2"/>
-                <text x="300" y="138" text-anchor="middle" fill="#6c8299" font-family="'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, monospace" font-size="7.5">FC</text>
-              </g>
+                  <!-- Dígito manuscrito elegante '2' (halo + núcleo luminoso) -->
+                  <path
+                    d="M 34 62 C 36 51, 59 50, 61 61 C 63 72, 42 84, 33 96 C 42 95.5, 54 96.5, 64 95"
+                    fill="none"
+                    stroke="#2ee6c5"
+                    stroke-opacity="0.22"
+                    stroke-width="8.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                  <path
+                    d="M 34 62 C 36 51, 59 50, 61 61 C 63 72, 42 84, 33 96 C 42 95.5, 54 96.5, 64 95"
+                    fill="none"
+                    stroke="url(#lenet-digit-stroke)"
+                    stroke-width="4"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
 
-              <!-- Salida 10 clases -->
-              <g>
-                <rect x="326" y="57" width="16" height="48" rx="8" fill="rgba(24,188,156,0.16)" stroke="#2ee6c5" stroke-width="1.4"/>
-                <circle cx="334" cy="67" r="2.2" fill="#6c8299"/>
-                <circle cx="334" cy="76" r="2.2" fill="#6c8299"/>
-                <circle cx="334" cy="85" r="3" fill="#2ee6c5"/>
-                <circle cx="334" cy="95" r="2.2" fill="#6c8299"/>
-                <text x="334" y="126" text-anchor="middle" fill="#2ee6c5" font-family="'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, monospace" font-size="8.5">Out</text>
-                <text x="334" y="138" text-anchor="middle" fill="#6c8299" font-family="'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, monospace" font-size="7.5">10</text>
-              </g>
-            </svg>
-          </div>
+                  <!-- Ventana deslizante 5×5 resaltada + cono de campo receptivo -->
+                  <path d="M 66 51 L 94 54 M 66 67 L 94 100" fill="none" stroke="#2ee6c5" stroke-opacity="0.34" stroke-width="0.9" stroke-dasharray="2.5 2.5" />
+                  <rect x="50" y="51" width="16" height="16" rx="2" fill="#2ee6c5" fill-opacity="0.14" stroke="#2ee6c5" stroke-width="1.2" />
+                  <path d="M 58 39 V 50" stroke="#2ee6c5" stroke-opacity="0.55" stroke-width="0.85" />
+                  <text x="58" y="36" text-anchor="middle" fill="#2ee6c5" font-size="7" font-weight="600">5×5</text>
 
-          <!-- Cuerpo de la tarjeta -->
-          <div class="p-6 flex-1 flex flex-col justify-between space-y-5">
-            <div class="space-y-3.5">
-              <!-- Metadatos superiores -->
-              <div class="flex items-center justify-between gap-2 font-mono text-xs">
-                <span class="px-2.5 py-1 rounded-full bg-[#18bc9c]/14 text-[#2ee6c5] font-semibold">
-                  Deep Learning · CNN
-                </span>
-                <span class="text-[#9fb3c8] text-[11px] shrink-0">
-                  Visión · MNIST
-                </span>
-              </div>
+                  <text x="48" y="148" text-anchor="middle" fill="#f0f6fc" font-size="8.2" font-weight="600">Entrada</text>
+                  <text x="48" y="160" text-anchor="middle" fill="#6c8299" font-size="7.2">28×28</text>
+                </g>
 
-              <!-- Título -->
-              <h2 class="text-xl font-bold text-[#f0f6fc] leading-snug">
-                Red Convolucional LeNet-5
-              </h2>
+                <!-- ETAPA 2A: 6 Filtros Conv-1 en mosaico RdBu_r estilizado -->
+                <g>
+                  <text x="110.5" y="47" text-anchor="middle" fill="#9fb3c8" font-size="6.8">6×(5×5)</text>
+                  <rect x="94" y="53" width="33" height="48" rx="4.5" fill="#0c1622" stroke="#9fb3c8" stroke-opacity="0.22" stroke-width="0.9" />
 
-              <!-- Resumen enfocado a práctica interactiva -->
-              <p class="text-sm text-[#9fb3c8] leading-relaxed">
-                Explora de forma interactiva cómo funciona la arquitectura propuesta por Yann LeCun (1998) mediante filtros convolucionales 5×5, submuestreo espacial y pesos compartidos para reconocer dígitos manuscritos (MNIST).
-              </p>
+                  <!-- Filtro 1: Borde horizontal -->
+                  <g>
+                    <rect x="97" y="56" width="12" height="12" rx="1" fill="#d1e5f0" />
+                    <rect x="97" y="56" width="12" height="4" fill="#d6604d" />
+                    <rect x="101" y="56" width="4" height="4" fill="#b2182b" />
+                    <rect x="101" y="60" width="4" height="4" fill="#f4a582" />
+                    <rect x="97" y="64" width="12" height="4" fill="#4393c3" />
+                    <rect x="101" y="64" width="4" height="4" fill="#2166ac" />
+                  </g>
 
-              <!-- Etiquetas tecnológicas -->
-              <div class="flex flex-wrap gap-2 pt-1">
-                <span class="font-mono text-[11px] px-2.5 py-0.5 rounded-md bg-[#0a1118]/70 border border-[#18bc9c]/20 text-[#9fb3c8]">CNN</span>
-                <span class="font-mono text-[11px] px-2.5 py-0.5 rounded-md bg-[#0a1118]/70 border border-[#18bc9c]/20 text-[#9fb3c8]">Conv2D</span>
-                <span class="font-mono text-[11px] px-2.5 py-0.5 rounded-md bg-[#0a1118]/70 border border-[#18bc9c]/20 text-[#9fb3c8]">MNIST</span>
-                <span class="font-mono text-[11px] px-2.5 py-0.5 rounded-md bg-[#0a1118]/70 border border-[#18bc9c]/20 text-[#9fb3c8]">Keras</span>
-              </div>
+                  <!-- Filtro 2: Borde vertical -->
+                  <g>
+                    <rect x="112" y="56" width="12" height="12" rx="1" fill="#d1e5f0" />
+                    <rect x="112" y="56" width="4" height="12" fill="#2166ac" />
+                    <rect x="112" y="64" width="4" height="4" fill="#4393c3" />
+                    <rect x="120" y="56" width="4" height="12" fill="#d6604d" />
+                    <rect x="120" y="60" width="4" height="4" fill="#b2182b" />
+                  </g>
+
+                  <!-- Filtro 3: Diagonal / -->
+                  <g>
+                    <rect x="97" y="71" width="12" height="12" rx="1" fill="#d1e5f0" />
+                    <rect x="97" y="71" width="4" height="4" fill="#2166ac" />
+                    <rect x="105" y="71" width="4" height="4" fill="#b2182b" />
+                    <rect x="101" y="75" width="4" height="4" fill="#d6604d" />
+                    <rect x="97" y="79" width="4" height="4" fill="#b2182b" />
+                    <rect x="105" y="79" width="4" height="4" fill="#2166ac" />
+                  </g>
+
+                  <!-- Filtro 4: Diagonal \ -->
+                  <g>
+                    <rect x="112" y="71" width="12" height="12" rx="1" fill="#d1e5f0" />
+                    <rect x="112" y="71" width="4" height="4" fill="#d6604d" />
+                    <rect x="120" y="71" width="4" height="4" fill="#4393c3" />
+                    <rect x="116" y="75" width="4" height="4" fill="#b2182b" />
+                    <rect x="112" y="79" width="4" height="4" fill="#2166ac" />
+                    <rect x="120" y="79" width="4" height="4" fill="#d6604d" />
+                  </g>
+
+                  <!-- Filtro 5: Curva superior derecha -->
+                  <g>
+                    <rect x="97" y="86" width="12" height="12" rx="1" fill="#d1e5f0" />
+                    <rect x="97" y="86" width="4" height="4" fill="#f4a582" />
+                    <rect x="101" y="86" width="4" height="4" fill="#b2182b" />
+                    <rect x="105" y="86" width="4" height="8" fill="#d6604d" />
+                    <rect x="97" y="90" width="4" height="4" fill="#4393c3" />
+                    <rect x="97" y="94" width="4" height="4" fill="#2166ac" />
+                    <rect x="101" y="94" width="4" height="4" fill="#4393c3" />
+                  </g>
+
+                  <!-- Filtro 6: Cresta centro-entorno -->
+                  <g>
+                    <rect x="112" y="86" width="12" height="12" rx="1" fill="#4393c3" />
+                    <rect x="112" y="86" width="4" height="4" fill="#2166ac" />
+                    <rect x="120" y="86" width="4" height="4" fill="#2166ac" />
+                    <rect x="112" y="94" width="4" height="4" fill="#2166ac" />
+                    <rect x="120" y="94" width="4" height="4" fill="#2166ac" />
+                    <rect x="116" y="90" width="4" height="4" fill="#b2182b" />
+                  </g>
+
+                  <text x="110.5" y="148" text-anchor="middle" fill="#2ee6c5" font-size="8.2" font-weight="600">Conv-1</text>
+                  <text x="110.5" y="160" text-anchor="middle" fill="#6c8299" font-size="7.2">RdBu_r</text>
+                </g>
+
+                <!-- ETAPA 2B: Mapas de características apilados (paleta inferno, proporción cuadrada 28×28) -->
+                <g>
+                  <!-- Capas traseras con profundidad -->
+                  <rect x="140" y="46" width="38" height="42" rx="4" fill="#1b0c41" stroke="#a52c60" stroke-width="0.9" opacity="0.46" />
+                  <rect x="145" y="51" width="38" height="42" rx="4" fill="#1b0c41" stroke="#a52c60" stroke-width="0.95" opacity="0.68" />
+                  <rect x="150" y="56" width="38" height="42" rx="4" fill="#1b0c41" stroke="#d45542" stroke-width="1" opacity="0.88" />
+                  <path d="M 158 59.5 C 164 58, 174 58, 179 59.5" fill="none" stroke="#fb9b06" stroke-opacity="0.52" stroke-width="1.8" stroke-linecap="round" />
+
+                  <!-- Mapa frontal principal con activación inferno del '2' -->
+                  <rect x="155" y="61" width="38" height="42" rx="4" fill="url(#lenet-inferno-bg)" stroke="url(#lenet-inferno-border)" stroke-width="1.25" />
+                  <path
+                    d="M 165 75 C 167 68, 181 68, 183 74.5 C 184 80, 172 87.5, 164 95 C 171 94.6, 178 95, 185 94"
+                    fill="none"
+                    stroke="#a52c60"
+                    stroke-opacity="0.68"
+                    stroke-width="6.2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                  <path
+                    d="M 165 75 C 167 68, 181 68, 183 74.5 C 184 80, 172 87.5, 164 95 C 171 94.6, 178 95, 185 94"
+                    fill="none"
+                    stroke="#fb9b06"
+                    stroke-opacity="0.92"
+                    stroke-width="3"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                  <path
+                    d="M 166 73.5 C 169 68.5, 180 68.5, 182.5 73.5 M 165 95 C 172 94.6, 178 95, 184.5 94"
+                    fill="none"
+                    stroke="#fcffa4"
+                    stroke-width="1.3"
+                    stroke-linecap="round"
+                  />
+
+                  <!-- Mini escala cromática inferno -->
+                  <rect x="155" y="109" width="38" height="3" rx="1.5" fill="url(#lenet-inferno-scale)" opacity="0.92" />
+
+                  <text x="171" y="148" text-anchor="middle" fill="#f0f6fc" font-size="8.2" font-weight="600">Mapas</text>
+                  <text x="171" y="160" text-anchor="middle" fill="#6c8299" font-size="7.2">6@28²</text>
+                </g>
+
+                <!-- ETAPA 3: Compresión piramidal (Pool → Conv2 → FC) -->
+                <g>
+                  <!-- Pool-1 (6@14²) -->
+                  <rect x="210" y="64" width="17" height="20" rx="2.5" fill="#122333" stroke="#18bc9c" stroke-width="0.9" opacity="0.58" />
+                  <rect x="214" y="68" width="17" height="20" rx="2.5" fill="#163042" stroke="#2ee6c5" stroke-width="1.1" />
+                  <path d="M 222.5 69 V 87 M 215 78 H 230" stroke="#2ee6c5" stroke-opacity="0.26" stroke-width="0.7" />
+
+                  <!-- Conv-2 (16@10² -> 16@5²) pila más profunda y compacta -->
+                  <rect x="237" y="66" width="13" height="15" rx="2" fill="#142737" stroke="#18bc9c" stroke-width="0.85" opacity="0.38" />
+                  <rect x="239.5" y="68.5" width="13" height="15" rx="2" fill="#142737" stroke="#18bc9c" stroke-width="0.9" opacity="0.58" />
+                  <rect x="242" y="71" width="13" height="15" rx="2" fill="#163042" stroke="#18bc9c" stroke-width="1" opacity="0.8" />
+                  <rect x="244.5" y="73.5" width="13" height="15" rx="2" fill="#1b3a4f" stroke="#2ee6c5" stroke-width="1.15" />
+
+                  <!-- Capas Densas FC1 (120) y FC2 (84) -->
+                  <rect x="265" y="50" width="5.5" height="54" rx="2.75" fill="#132b3c" stroke="#18bc9c" stroke-width="1" />
+                  <circle cx="267.75" cy="60" r="1.2" fill="#2ee6c5" opacity="0.65" />
+                  <circle cx="267.75" cy="71" r="1.2" fill="#2ee6c5" opacity="0.95" />
+                  <circle cx="267.75" cy="83" r="1.2" fill="#18bc9c" opacity="0.55" />
+                  <circle cx="267.75" cy="94" r="1.2" fill="#18bc9c" opacity="0.45" />
+
+                  <rect x="275" y="58" width="5.5" height="38" rx="2.75" fill="#163547" stroke="#2ee6c5" stroke-width="1.1" />
+                  <circle cx="277.75" cy="67" r="1.2" fill="#2ee6c5" opacity="0.95" />
+                  <circle cx="277.75" cy="77" r="1.2" fill="#18bc9c" opacity="0.6" />
+                  <circle cx="277.75" cy="87" r="1.2" fill="#18bc9c" opacity="0.45" />
+
+                  <text x="245" y="148" text-anchor="middle" fill="#9fb3c8" font-size="8" font-weight="600">Pool·C2·FC</text>
+                  <text x="245" y="160" text-anchor="middle" fill="#6c8299" font-size="7">14²→5²→84</text>
+                </g>
+
+                <!-- ETAPA 4: Salida Softmax 0–9 con barra ganadora resaltada -->
+                <g>
+                  <text x="324" y="27" text-anchor="middle" fill="#2ee6c5" font-size="7.4" font-weight="700">P(2) 99.4%</text>
+                  <rect x="293" y="33" width="62" height="92" rx="6" fill="#0b1520" stroke="#18bc9c" stroke-opacity="0.3" stroke-width="1" />
+
+                  <!-- Resalte de la fila ganadora (dígito 2) -->
+                  <rect x="296" y="53.8" width="56" height="8.4" rx="2.5" fill="#18bc9c" fill-opacity="0.16" stroke="#2ee6c5" stroke-opacity="0.38" stroke-width="0.65" />
+
+                  <!-- Filas 0 a 9 -->
+                  <g font-size="6.4" text-anchor="middle">
+                    <!-- 0 -->
+                    <text x="301" y="43.3" fill="#6c8299">0</text>
+                    <rect x="307" y="39.3" width="42" height="3.6" rx="1.8" fill="#132231" />
+                    <rect x="307" y="39.3" width="3" height="3.6" rx="1.8" fill="#325068" />
+                    <!-- 1 -->
+                    <text x="301" y="51.7" fill="#6c8299">1</text>
+                    <rect x="307" y="47.7" width="42" height="3.6" rx="1.8" fill="#132231" />
+                    <rect x="307" y="47.7" width="4.5" height="3.6" rx="1.8" fill="#325068" />
+                    <!-- 2 (ganador) -->
+                    <text x="301" y="60.1" fill="#2ee6c5" font-weight="700">2</text>
+                    <rect x="307" y="56.1" width="42" height="3.8" rx="1.9" fill="#132231" />
+                    <rect x="307" y="56.1" width="40" height="3.8" rx="1.9" fill="url(#lenet-softmax-win)" />
+                    <!-- 3 -->
+                    <text x="301" y="68.5" fill="#6c8299">3</text>
+                    <rect x="307" y="64.5" width="42" height="3.6" rx="1.8" fill="#132231" />
+                    <rect x="307" y="64.5" width="6.5" height="3.6" rx="1.8" fill="#3c607b" />
+                    <!-- 4 -->
+                    <text x="301" y="76.9" fill="#6c8299">4</text>
+                    <rect x="307" y="72.9" width="42" height="3.6" rx="1.8" fill="#132231" />
+                    <rect x="307" y="72.9" width="2.2" height="3.6" rx="1.8" fill="#325068" />
+                    <!-- 5 -->
+                    <text x="301" y="85.3" fill="#6c8299">5</text>
+                    <rect x="307" y="81.3" width="42" height="3.6" rx="1.8" fill="#132231" />
+                    <rect x="307" y="81.3" width="3" height="3.6" rx="1.8" fill="#325068" />
+                    <!-- 6 -->
+                    <text x="301" y="93.7" fill="#6c8299">6</text>
+                    <rect x="307" y="89.7" width="42" height="3.6" rx="1.8" fill="#132231" />
+                    <rect x="307" y="89.7" width="2.5" height="3.6" rx="1.8" fill="#325068" />
+                    <!-- 7 -->
+                    <text x="301" y="102.1" fill="#6c8299">7</text>
+                    <rect x="307" y="98.1" width="42" height="3.6" rx="1.8" fill="#132231" />
+                    <rect x="307" y="98.1" width="5" height="3.6" rx="1.8" fill="#3c607b" />
+                    <!-- 8 -->
+                    <text x="301" y="110.5" fill="#6c8299">8</text>
+                    <rect x="307" y="106.5" width="42" height="3.6" rx="1.8" fill="#132231" />
+                    <rect x="307" y="106.5" width="3.5" height="3.6" rx="1.8" fill="#325068" />
+                    <!-- 9 -->
+                    <text x="301" y="118.9" fill="#6c8299">9</text>
+                    <rect x="307" y="114.9" width="42" height="3.6" rx="1.8" fill="#132231" />
+                    <rect x="307" y="114.9" width="2.2" height="3.6" rx="1.8" fill="#325068" />
+                  </g>
+
+                  <text x="324" y="148" text-anchor="middle" fill="#2ee6c5" font-size="8.2" font-weight="600">Softmax</text>
+                  <text x="324" y="160" text-anchor="middle" fill="#6c8299" font-size="7.2">0–9</text>
+                </g>
+              </svg>
             </div>
 
-            <!-- Pie de tarjeta informativo -->
-            <div class="pt-4 border-t border-[rgba(24,188,156,0.14)] flex items-center gap-2.5 font-mono text-xs text-[#9fb3c8]">
-              <span class="inline-flex h-2 w-2 rounded-full bg-[#18bc9c]/80 shrink-0" aria-hidden="true"></span>
-              <span>Próximamente · Práctica interactiva</span>
+            <!-- Cuerpo de la tarjeta -->
+            <div class="p-6 flex-1 flex flex-col justify-between space-y-5">
+              <div class="space-y-3.5">
+                <!-- Metadatos superiores -->
+                <div class="flex items-center justify-between gap-2 font-mono text-xs">
+                  <span class="px-2.5 py-1 rounded-full bg-[#18bc9c]/14 text-[#2ee6c5] font-semibold">
+                    Deep Learning · CNN
+                  </span>
+                  <span class="text-[#9fb3c8] text-[11px] shrink-0">
+                    Visión · MNIST
+                  </span>
+                </div>
+
+                <!-- Título -->
+                <h2 id="lenet5-card-title" class="text-xl font-bold text-[#f0f6fc] group-hover:text-[#2ee6c5] transition-colors duration-200 leading-snug">
+                  Red Convolucional LeNet-5
+                </h2>
+
+                <!-- Resumen técnico e invitación al laboratorio -->
+                <p id="lenet5-card-desc" class="text-sm text-[#9fb3c8] leading-relaxed">
+                  Arquitectura pionera de Yann LeCun (1989–1998) que integró aprendizaje por gradientes de extremo a extremo y sentó el paradigma piramidal de las CNN modernas. Dibuja un dígito a mano alzada y explora sus 6 filtros, mapas de activación y predicciones reales en el navegador con TensorFlow.js.
+                </p>
+
+                <!-- Etiquetas tecnológicas -->
+                <div class="flex flex-wrap gap-2 pt-1">
+                  <span class="font-mono text-[11px] px-2.5 py-0.5 rounded-md bg-[#0a1118]/70 border border-[#18bc9c]/20 text-[#9fb3c8]">CNN</span>
+                  <span class="font-mono text-[11px] px-2.5 py-0.5 rounded-md bg-[#0a1118]/70 border border-[#18bc9c]/20 text-[#9fb3c8]">MNIST</span>
+                  <span class="font-mono text-[11px] px-2.5 py-0.5 rounded-md bg-[#0a1118]/70 border border-[#18bc9c]/20 text-[#9fb3c8]">Keras 3</span>
+                  <span class="font-mono text-[11px] px-2.5 py-0.5 rounded-md bg-[#0a1118]/70 border border-[#18bc9c]/20 text-[#9fb3c8]">TensorFlow.js</span>
+                </div>
+              </div>
+
+              <!-- Pie de tarjeta CTA activo -->
+              <div class="pt-4 border-t border-[rgba(24,188,156,0.16)] flex items-center justify-between gap-3 font-mono text-xs">
+                <span class="inline-flex items-center gap-2.5 font-semibold text-[#2ee6c5]">
+                  <span class="relative flex h-2 w-2 pulse-dot shrink-0" aria-hidden="true">
+                    <span class="relative inline-flex rounded-full h-2 w-2 bg-[#18bc9c]"></span>
+                  </span>
+                  <span>Explorar práctica interactiva</span>
+                </span>
+                <svg
+                  viewBox="0 0 20 20"
+                  fill="none"
+                  class="w-4 h-4 text-[#2ee6c5] shrink-0 transition-transform duration-200 group-hover:translate-x-1"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M4.5 10h11m0 0-4-4m4 4-4 4"
+                    stroke="currentColor"
+                    stroke-width="1.75"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </div>
             </div>
-          </div>
+          </a>
         </article>
 
       </section>

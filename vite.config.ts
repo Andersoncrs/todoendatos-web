@@ -41,6 +41,7 @@ export default defineConfig({
           input: {
             main: resolve(rootDir, "index.html"),
             notFound: resolve(rootDir, "404.html"),
+            lenet5: resolve(rootDir, "lenet-5/index.html"),
           },
         },
       },

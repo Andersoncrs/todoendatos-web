@@ -1,0 +1,323 @@
+{
+  "format": "layers-model",
+  "generatedBy": "keras v2.15.0",
+  "convertedBy": "TodoEnDatos Keras3-to-TFJS Exporter v1.0",
+  "modelTopology": {
+    "keras_version": "2.15.0",
+    "backend": "tensorflow",
+    "model_config": {
+      "class_name": "Sequential",
+      "config": {
+        "name": "LeNet5_Produccion",
+        "layers": [
+          {
+            "class_name": "InputLayer",
+            "config": {
+              "batch_input_shape": [
+                null,
+                28,
+                28,
+                1
+              ],
+              "dtype": "float32",
+              "sparse": false,
+              "ragged": false,
+              "name": "entrada_mnist"
+            }
+          },
+          {
+            "class_name": "Conv2D",
+            "config": {
+              "name": "conv-1",
+              "trainable": true,
+              "dtype": "float32",
+              "filters": 6,
+              "kernel_size": [
+                5,
+                5
+              ],
+              "strides": [
+                1,
+                1
+              ],
+              "padding": "same",
+              "data_format": "channels_last",
+              "dilation_rate": [
+                1,
+                1
+              ],
+              "activation": "relu",
+              "use_bias": true,
+              "kernel_initializer": {
+                "class_name": "GlorotUniform",
+                "config": {
+                  "seed": null
+                }
+              },
+              "bias_initializer": {
+                "class_name": "Zeros",
+                "config": {}
+              },
+              "kernel_regularizer": null,
+              "bias_regularizer": null,
+              "activity_regularizer": null,
+              "kernel_constraint": null,
+              "bias_constraint": null
+            }
+          },
+          {
+            "class_name": "MaxPooling2D",
+            "config": {
+              "name": "pooling-1",
+              "trainable": true,
+              "dtype": "float32",
+              "pool_size": [
+                2,
+                2
+              ],
+              "padding": "valid",
+              "strides": [
+                2,
+                2
+              ],
+              "data_format": "channels_last"
+            }
+          },
+          {
+            "class_name": "Conv2D",
+            "config": {
+              "name": "conv-2",
+              "trainable": true,
+              "dtype": "float32",
+              "filters": 16,
+              "kernel_size": [
+                5,
+                5
+              ],
+              "strides": [
+                1,
+                1
+              ],
+              "padding": "valid",
+              "data_format": "channels_last",
+              "dilation_rate": [
+                1,
+                1
+              ],
+              "activation": "relu",
+              "use_bias": true,
+              "kernel_initializer": {
+                "class_name": "GlorotUniform",
+                "config": {
+                  "seed": null
+                }
+              },
+              "bias_initializer": {
+                "class_name": "Zeros",
+                "config": {}
+              },
+              "kernel_regularizer": null,
+              "bias_regularizer": null,
+              "activity_regularizer": null,
+              "kernel_constraint": null,
+              "bias_constraint": null
+            }
+          },
+          {
+            "class_name": "MaxPooling2D",
+            "config": {
+              "name": "pooling-2",
+              "trainable": true,
+              "dtype": "float32",
+              "pool_size": [
+                2,
+                2
+              ],
+              "padding": "valid",
+              "strides": [
+                2,
+                2
+              ],
+              "data_format": "channels_last"
+            }
+          },
+          {
+            "class_name": "Flatten",
+            "config": {
+              "name": "aplanado",
+              "trainable": true,
+              "dtype": "float32",
+              "data_format": "channels_last"
+            }
+          },
+          {
+            "class_name": "Dense",
+            "config": {
+              "name": "FC1",
+              "trainable": true,
+              "dtype": "float32",
+              "units": 120,
+              "activation": "relu",
+              "use_bias": true,
+              "kernel_initializer": {
+                "class_name": "GlorotUniform",
+                "config": {
+                  "seed": null
+                }
+              },
+              "bias_initializer": {
+                "class_name": "Zeros",
+                "config": {}
+              },
+              "kernel_regularizer": null,
+              "bias_regularizer": null,
+              "activity_regularizer": null,
+              "kernel_constraint": null,
+              "bias_constraint": null
+            }
+          },
+          {
+            "class_name": "Dense",
+            "config": {
+              "name": "FC2",
+              "trainable": true,
+              "dtype": "float32",
+              "units": 84,
+              "activation": "relu",
+              "use_bias": true,
+              "kernel_initializer": {
+                "class_name": "GlorotUniform",
+                "config": {
+                  "seed": null
+                }
+              },
+              "bias_initializer": {
+                "class_name": "Zeros",
+                "config": {}
+              },
+              "kernel_regularizer": null,
+              "bias_regularizer": null,
+              "activity_regularizer": null,
+              "kernel_constraint": null,
+              "bias_constraint": null
+            }
+          },
+          {
+            "class_name": "Dense",
+            "config": {
+              "name": "output",
+              "trainable": true,
+              "dtype": "float32",
+              "units": 10,
+              "activation": "softmax",
+              "use_bias": true,
+              "kernel_initializer": {
+                "class_name": "GlorotUniform",
+                "config": {
+                  "seed": null
+                }
+              },
+              "bias_initializer": {
+                "class_name": "Zeros",
+                "config": {}
+              },
+              "kernel_regularizer": null,
+              "bias_regularizer": null,
+              "activity_regularizer": null,
+              "kernel_constraint": null,
+              "bias_constraint": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  "weightsManifest": [
+    {
+      "paths": [
+        "group1-shard1of1.bin"
+      ],
+      "weights": [
+        {
+          "name": "conv-1/kernel",
+          "shape": [
+            5,
+            5,
+            1,
+            6
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "conv-1/bias",
+          "shape": [
+            6
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "conv-2/kernel",
+          "shape": [
+            5,
+            5,
+            6,
+            16
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "conv-2/bias",
+          "shape": [
+            16
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "FC1/kernel",
+          "shape": [
+            400,
+            120
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "FC1/bias",
+          "shape": [
+            120
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "FC2/kernel",
+          "shape": [
+            120,
+            84
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "FC2/bias",
+          "shape": [
+            84
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "output/kernel",
+          "shape": [
+            84,
+            10
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "output/bias",
+          "shape": [
+            10
+          ],
+          "dtype": "float32"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,231 @@
+{
+  "model_name": "LeNet5_Produccion",
+  "framework_training": "Keras 3.15.1 (backend: tensorflow)",
+  "export_format": "tfjs-layers-model",
+  "exported_at_utc": "2026-12-22T00:51:55Z",
+  "dataset": {
+    "name": "MNIST",
+    "input_shape": [
+      28,
+      28,
+      1
+    ],
+    "preprocessing_web": "Divide pixel intensities [0, 255] by 255.0 -> float32 [0.0, 1.0] before entrada_mnist",
+    "splits": {
+      "train": 50000,
+      "validation": 10000,
+      "test": 10000
+    }
+  },
+  "architecture": {
+    "total_params": 61706,
+    "trainable_params": 61706,
+    "conv_params": 2572,
+    "dense_params": 59134,
+    "shard_bytes": 246824,
+    "layers": [
+      {
+        "name": "entrada_mnist",
+        "type": "InputLayer",
+        "output_shape": [
+          28,
+          28,
+          1
+        ],
+        "params": 0,
+        "receptive_field": 1
+      },
+      {
+        "name": "conv-1",
+        "type": "Conv2D",
+        "output_shape": [
+          28,
+          28,
+          6
+        ],
+        "params": 156,
+        "receptive_field": 5
+      },
+      {
+        "name": "pooling-1",
+        "type": "MaxPooling2D",
+        "output_shape": [
+          14,
+          14,
+          6
+        ],
+        "params": 0,
+        "receptive_field": 6
+      },
+      {
+        "name": "conv-2",
+        "type": "Conv2D",
+        "output_shape": [
+          10,
+          10,
+          16
+        ],
+        "params": 2416,
+        "receptive_field": 14
+      },
+      {
+        "name": "pooling-2",
+        "type": "MaxPooling2D",
+        "output_shape": [
+          5,
+          5,
+          16
+        ],
+        "params": 0,
+        "receptive_field": 16
+      },
+      {
+        "name": "aplanado",
+        "type": "Flatten",
+        "output_shape": [
+          400
+        ],
+        "params": 0,
+        "receptive_field": 28
+      },
+      {
+        "name": "FC1",
+        "type": "Dense",
+        "output_shape": [
+          120
+        ],
+        "params": 48120,
+        "receptive_field": 28
+      },
+      {
+        "name": "FC2",
+        "type": "Dense",
+        "output_shape": [
+          84
+        ],
+        "params": 10164,
+        "receptive_field": 28
+      },
+      {
+        "name": "output",
+        "type": "Dense",
+        "output_shape": [
+          10
+        ],
+        "params": 850,
+        "receptive_field": 28
+      }
+    ]
+  },
+  "metrics": {
+    "production": {
+      "epochs_run": 25,
+      "best_epoch": 20,
+      "train_loss": 0.01192,
+      "train_accuracy": 0.99624,
+      "val_loss": 0.027873,
+      "val_accuracy": 0.9913,
+      "test_loss": 0.020392,
+      "test_accuracy": 0.9932,
+      "test_errors": 68,
+      "sec_per_epoch_cpu": 6.82
+    },
+    "base": {
+      "epochs_run": 10,
+      "best_epoch": 5,
+      "train_loss": 0.01799,
+      "train_accuracy": 0.99426,
+      "val_loss": 0.042457,
+      "val_accuracy": 0.9876,
+      "test_loss": 0.026788,
+      "test_accuracy": 0.991,
+      "sec_per_epoch_cpu": 4.5
+    },
+    "mini_cnn_3x3_gap": {
+      "total_params": 16986,
+      "trainable_params": 16794,
+      "epochs_run": 15,
+      "best_epoch": 14,
+      "val_loss": 0.03838,
+      "val_accuracy": 0.9888,
+      "test_loss": 0.035254,
+      "test_accuracy": 0.9888,
+      "sec_per_epoch_cpu": 22.45
+    }
+  },
+  "conv1_filters": [
+    {
+      "index": 0,
+      "label": "Filtro 1",
+      "bias": -0.042523,
+      "l1_norm": 2.458637,
+      "l2_norm": 0.609489,
+      "sum_weights": 1.75891,
+      "max_abs_weight": 0.227049,
+      "geo_threshold": 0.069768,
+      "max_abs_cosine": 0.228435,
+      "dead_relu_pct_val": 63.6899
+    },
+    {
+      "index": 1,
+      "label": "Filtro 2",
+      "bias": 0.007075,
+      "l1_norm": 4.154965,
+      "l2_norm": 1.013171,
+      "sum_weights": -0.645226,
+      "max_abs_weight": 0.398914,
+      "geo_threshold": -0.006983,
+      "max_abs_cosine": 0.373755,
+      "dead_relu_pct_val": 23.81
+    },
+    {
+      "index": 2,
+      "label": "Filtro 3",
+      "bias": -0.001353,
+      "l1_norm": 4.825573,
+      "l2_norm": 1.123991,
+      "sum_weights": -0.662582,
+      "max_abs_weight": 0.401657,
+      "geo_threshold": 0.001204,
+      "max_abs_cosine": 0.558596,
+      "dead_relu_pct_val": 86.4469
+    },
+    {
+      "index": 3,
+      "label": "Filtro 4",
+      "bias": 0.002191,
+      "l1_norm": 5.152479,
+      "l2_norm": 1.16661,
+      "sum_weights": -0.053825,
+      "max_abs_weight": 0.399259,
+      "geo_threshold": -0.001878,
+      "max_abs_cosine": 0.727002,
+      "dead_relu_pct_val": 21.6699
+    },
+    {
+      "index": 4,
+      "label": "Filtro 5",
+      "bias": 0.067481,
+      "l1_norm": 4.609015,
+      "l2_norm": 1.087331,
+      "sum_weights": -0.413572,
+      "max_abs_weight": 0.390801,
+      "geo_threshold": -0.062061,
+      "max_abs_cosine": 0.727002,
+      "dead_relu_pct_val": 20.4079
+    },
+    {
+      "index": 5,
+      "label": "Filtro 6",
+      "bias": -0.001157,
+      "l1_norm": 4.100357,
+      "l2_norm": 0.966021,
+      "sum_weights": 0.227806,
+      "max_abs_weight": 0.379788,
+      "geo_threshold": 0.001198,
+      "max_abs_cosine": 0.370969,
+      "dead_relu_pct_val": 76.1327
+    }
+  ],
+  "conv1_global_max_abs_weight": 0.401657
+}

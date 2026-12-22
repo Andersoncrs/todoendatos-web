@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Red Convolucional LeNet-5 · Laboratorio Interactivo | todoendatos.com</title>
+  <meta name="description" content="Laboratorio interactivo de la Red Neuronal Convolucional LeNet-5 ejecutándose 100% en tu navegador con TensorFlow.js y los 61,706 pesos entrenados en Keras 3 sobre MNIST (99.32% de exactitud en prueba). Dibuja un dígito y visualiza sus filtros Conv-1, mapas inferno y probabilidades reales." />
+  <meta name="author" content="Anderson Camilo Rodríguez Salvador" />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#0a1118" />
+  <link rel="canonical" href="https://todoendatos.com/lenet-5/" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:site_name" content="todoendatos.com" />
+  <meta property="og:title" content="Red Convolucional LeNet-5 · Laboratorio Interactivo | todoendatos.com" />
+  <meta property="og:description" content="Dibuja un dígito manuscrito y explora en tiempo real los 6 filtros Conv-1, los mapas de activación inferno y las probabilidades Softmax de LeNet-5 directamente en tu navegador." />
+  <meta property="og:url" content="https://todoendatos.com/lenet-5/" />
+  <meta property="og:image" content="https://todoendatos.com/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Laboratorio interactivo Red Convolucional LeNet-5 en todoendatos.com" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Red Convolucional LeNet-5 · Laboratorio Interactivo | todoendatos.com" />
+  <meta name="twitter:description" content="Inferencia real de LeNet-5 (61,706 parámetros, 99.32% MNIST) en tu navegador con filtros RdBu_r y mapas de características inferno." />
+  <meta name="twitter:image" content="https://todoendatos.com/og-image.jpg" />
+
+  <!-- Favicons & Web App Manifest -->
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+
+  <!-- Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "TechArticle",
+      "headline": "Red Convolucional LeNet-5 — Laboratorio Interactivo y Fundamentos Arquitectónicos",
+      "description": "Demostración interactiva en navegador con TensorFlow.js del modelo LeNet-5 entrenado en Keras 3 sobre MNIST (99.32% de exactitud en prueba) junto con su fundamento matemático e histórico.",
+      "url": "https://todoendatos.com/lenet-5/",
+      "inLanguage": "es",
+      "author": {
+        "@type": "Person",
+        "name": "Anderson Camilo Rodríguez Salvador"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "todoendatos.com",
+        "url": "https://todoendatos.com/"
+      }
+    }
+  </script>
+
+  <!-- Analítica Umami (first-party proxy) -->
+  <script defer src="/stats/script.js" data-website-id="8be8ffb4-0418-4e24-a907-45c1058d2ec3" data-host-url="/stats"></script>
+</head>
+<body class="antialiased selection:bg-[#18bc9c]/30 selection:text-[#2ee6c5]">
+
+  <!-- Fondo interactivo: red neuronal -->
+  <canvas id="neural-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-0" aria-hidden="true"></canvas>
+
+  <!-- Header -->
+  <header class="sticky top-0 z-40 nav-glass">
+    <div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex items-center justify-between gap-3">
+      <a href="/" class="inline-flex items-center gap-2.5 sm:gap-3 group rounded-lg min-w-0">
+        <picture class="shrink-0 block transition-transform duration-300 group-hover:scale-105">
+          <source srcset="/brand/td-monogram-dark.webp" type="image/webp" />
+          <img
+            src="/brand/td-monogram-dark.png"
+            alt="Monograma TD de todoendatos.com"
+            width="316"
+            height="192"
+            class="h-8 sm:h-10 w-auto block"
+            decoding="async"
+            fetchpriority="high"
+          />
+        </picture>
+        <div class="leading-tight min-w-0">
+          <div class="text-base sm:text-xl tracking-tight text-[#f0f6fc] whitespace-nowrap">
+            <span class="font-extrabold">todo</span><span class="font-light">en</span><span class="font-extrabold">datos</span><span class="font-light text-[#18bc9c]">.com</span>
+          </div>
+          <div class="font-mono text-[8px] sm:text-[9px] tracking-[0.14em] sm:tracking-[0.22em] text-[#9fb3c8] uppercase truncate">
+            Data Science &amp; Machine Learning
+          </div>
+        </div>
+      </a>
+
+      <a
+        href="/"
+        class="inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-3.5 py-2 rounded-xl bg-[rgba(20,32,46,0.82)] border border-[rgba(24,188,156,0.28)] text-xs sm:text-sm font-semibold text-[#2ee6c5] hover:bg-[#18bc9c]/18 hover:border-[#2ee6c5]/60 transition-colors shrink-0 whitespace-nowrap"
+      >
+        <span aria-hidden="true">←</span>
+        <span class="hidden sm:inline">Volver al portafolio</span>
+        <span class="sm:hidden">Portafolio</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- Contenido principal -->
+  <main class="relative z-10 flex-1 w-full">
+    <div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 pt-7 pb-14 sm:pt-10 sm:pb-20 space-y-10 sm:space-y-12">
+
+      <!-- Encabezado del laboratorio -->
+      <section class="space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-[rgba(20,32,46,0.78)] border border-[rgba(24,188,156,0.24)] backdrop-blur-md">
+            <span class="relative flex h-2 w-2 pulse-dot" aria-hidden="true">
+              <span class="relative inline-flex rounded-full h-2 w-2 bg-[#18bc9c]"></span>
+            </span>
+            <span class="font-mono text-[11px] tracking-wider font-semibold text-[#2ee6c5] uppercase">
+              Deep Learning · CNN · TensorFlow.js
+            </span>
+          </div>
+
+          <div
+            id="model-status-pill"
+            data-state="loading"
+            class="status-pill inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[rgba(11,21,32,0.85)] border border-[rgba(24,188,156,0.22)] font-mono text-[11px] text-[#9fb3c8]"
+            aria-live="polite"
+          >
+            <span class="status-dot h-2 w-2 rounded-full shrink-0" aria-hidden="true"></span>
+            <span id="model-status-text">Cargando pesos LeNet-5 (241 KB)...</span>
+          </div>
+        </div>
+
+        <div class="space-y-2.5 max-w-4xl">
+          <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#f0f6fc]">
+            Red Convolucional LeNet-5
+          </h1>
+          <p class="text-sm sm:text-base text-[#9fb3c8] leading-relaxed">
+            Inferencia real ejecutada <strong class="text-[#f0f6fc] font-semibold">100% en tu navegador</strong> con los <span class="font-mono text-[#2ee6c5]">61,706</span> pesos exactos entrenados en Keras 3 sobre MNIST (<span class="font-mono text-[#f0f6fc]">99.32%</span> de exactitud y <span class="font-mono text-[#f0f6fc]">68</span> errores sobre 10,000 imágenes de prueba). Traza cualquier dígito del 0 al 9 y observa los 6 filtros <span class="font-mono text-[#f0f6fc]">conv-1</span>, sus mapas de activación y la distribución Softmax en tiempo real.
+          </p>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           BLOQUE INTERACTIVO PRINCIPAL (2 columnas equilibradas en desktop)
+           ================================================================= -->
+      <section aria-label="Laboratorio interactivo LeNet-5" class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+
+        <!-- COLUMNA IZQUIERDA: [Lienzo + Filtros Conv-1] arriba | [Predicción LeNet] abajo -->
+        <div class="lg:col-span-6 flex flex-col gap-5">
+
+          <!-- Fila superior: Lienzo de dibujo + 6 Filtros Conv-1 -->
+          <div class="grid grid-cols-1 sm:grid-cols-[1.18fr_0.82fr] gap-4 items-stretch">
+
+            <!-- Caja 1: Lienzo de dibujo -->
+            <div class="glass-card rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-3.5">
+              <div class="flex items-center justify-between gap-2">
+                <h2 class="text-sm sm:text-base font-bold text-[#f0f6fc]">
+                  Dibuja un dígito
+                </h2>
+                <span class="font-mono text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-md bg-[#18bc9c]/14 text-[#2ee6c5]">
+                  Auto-predicción
+                </span>
+              </div>
+
+              <!-- Superficie de dibujo 280x280 con guía externa (no contamina los píxeles del canvas) -->
+              <div id="draw-stage" class="relative w-full aspect-square rounded-xl overflow-hidden draw-stage">
+                <canvas
+                  id="draw-canvas"
+                  width="280"
+                  height="280"
+                  class="w-full h-full block draw-surface"
+                  role="img"
+                  aria-label="Lienzo negro interactivo para dibujar un dígito manuscrito del 0 al 9"
+                ></canvas>
+
+                <!-- Guía visual de centrado 20x20 dentro de 28x28 -->
+                <div class="draw-guide absolute inset-0" aria-hidden="true">
+                  <div class="draw-guide-box absolute rounded-lg"></div>
+                  <div class="draw-guide-axis-x absolute"></div>
+                  <div class="draw-guide-axis-y absolute"></div>
+                </div>
+
+                <!-- Indicación inicial que desaparece al trazar -->
+                <div class="draw-hint absolute inset-0 flex flex-col items-center justify-center text-center px-4" aria-hidden="true">
+                  <span class="font-mono text-base sm:text-lg font-bold text-[#2ee6c5]/75 tracking-wide">
+                    Dibuja 0–9
+                  </span>
+                  <span class="text-[11px] text-[#9fb3c8]/75 mt-1">
+                    Predice automáticamente al terminar
+                  </span>
+                </div>
+              </div>
+
+              <!-- Pie compacto: Mini vista previa 28x28 + Botón visible "Borrar tablero" -->
+              <div class="flex items-center justify-between gap-2.5 pt-0.5">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <div class="w-11 h-11 rounded-lg border border-[rgba(24,188,156,0.3)] bg-[#060b11] overflow-hidden shrink-0">
+                    <canvas
+                      id="mnist-preview-canvas"
+                      width="28"
+                      height="28"
+                      class="w-full h-full block pixel-canvas"
+                      role="img"
+                      aria-label="Vista previa del tensor de entrada 28 por 28 centrado por centro de masa"
+                    ></canvas>
+                  </div>
+                  <div class="min-w-0 leading-tight">
+                    <div class="font-mono text-[11px] font-semibold text-[#f0f6fc]">
+                      Entrada 28×28
+                    </div>
+                    <div id="draw-status-text" class="text-[11px] text-[#9fb3c8] mt-0.5">
+                      Listo (0–9)
+                    </div>
+                  </div>
+                </div>
+
+                <button
+                  id="clear-board-btn"
+                  type="button"
+                  class="lenet-btn-clear inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold shrink-0 cursor-pointer"
+                >
+                  <svg viewBox="0 0 20 20" fill="none" class="w-3.5 h-3.5 shrink-0" aria-hidden="true">
+                    <path
+                      d="M4.5 15.5h11M6.2 12.8l6.7-6.7a1.5 1.5 0 0 1 2.12 0l.88.88a1.5 1.5 0 0 1 0 2.12l-5.6 5.6H7.4l-1.2-1.9Z"
+                      stroke="currentColor"
+                      stroke-width="1.6"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                  <span>Borrar tablero</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Caja 2: 6 Filtros Conv-1 (5x5, RdBu_r) -->
+            <div class="glass-card rounded-2xl p-4 flex flex-col justify-between gap-3">
+              <div class="flex items-center justify-between gap-2">
+                <h2 class="text-sm font-bold text-[#f0f6fc]">
+                  Filtros Conv-1
+                </h2>
+                <span class="font-mono text-[10px] text-[#9fb3c8]">
+                  6 × (5×5)
+                </span>
+              </div>
+
+              <!-- Grilla 3 filas x 2 columnas de los 6 kernels reales -->
+              <div class="grid grid-cols-2 gap-2.5 flex-1 content-center">
+                <div id="conv1-tile-0" class="lenet-tile rounded-xl p-2 flex flex-col gap-1.5">
+                  <div class="flex items-center justify-between gap-1 font-mono text-[10px] leading-none">
+                    <span class="font-bold text-[#2ee6c5]">F1</span>
+                    <span id="conv1-role-0" class="text-[#9fb3c8]">b = −0.04</span>
+                  </div>
+                  <canvas id="conv1-filter-0" width="150" height="150" class="w-full aspect-square block rounded-md pixel-canvas" role="img" aria-label="Pesos 5 por 5 del filtro 1 de Conv-1 en escala RdBu_r"></canvas>
+                </div>
+
+                <div id="conv1-tile-1" class="lenet-tile rounded-xl p-2 flex flex-col gap-1.5">
+                  <div class="flex items-center justify-between gap-1 font-mono text-[10px] leading-none">
+                    <span class="font-bold text-[#2ee6c5]">F2</span>
+                    <span id="conv1-role-1" class="text-[#9fb3c8]">b = +0.01</span>
+                  </div>
+                  <canvas id="conv1-filter-1" width="150" height="150" class="w-full aspect-square block rounded-md pixel-canvas" role="img" aria-label="Pesos 5 por 5 del filtro 2 de Conv-1 en escala RdBu_r"></canvas>
+                </div>
+
+                <div id="conv1-tile-2" class="lenet-tile rounded-xl p-2 flex flex-col gap-1.5">
+                  <div class="flex items-center justify-between gap-1 font-mono text-[10px] leading-none">
+                    <span class="font-bold text-[#2ee6c5]">F3</span>
+                    <span id="conv1-role-2" class="text-[#9fb3c8]">b = −0.00</span>
+                  </div>
+                  <canvas id="conv1-filter-2" width="150" height="150" class="w-full aspect-square block rounded-md pixel-canvas" role="img" aria-label="Pesos 5 por 5 del filtro 3 de Conv-1 en escala RdBu_r"></canvas>
+                </div>
+
+                <div id="conv1-tile-3" class="lenet-tile rounded-xl p-2 flex flex-col gap-1.5">
+                  <div class="flex items-center justify-between gap-1 font-mono text-[10px] leading-none">
+                    <span class="font-bold text-[#2ee6c5]">F4</span>
+                    <span id="conv1-role-3" class="text-[#9fb3c8]">b = +0.00</span>
+                  </div>
+                  <canvas id="conv1-filter-3" width="150" height="150" class="w-full aspect-square block rounded-md pixel-canvas" role="img" aria-label="Pesos 5 por 5 del filtro 4 de Conv-1 en escala RdBu_r"></canvas>
+                </div>
+
+                <div id="conv1-tile-4" class="lenet-tile rounded-xl p-2 flex flex-col gap-1.5">
+                  <div class="flex items-center justify-between gap-1 font-mono text-[10px] leading-none">
+                    <span class="font-bold text-[#2ee6c5]">F5</span>
+                    <span id="conv1-role-4" class="text-[#9fb3c8]">b = +0.07</span>
+                  </div>
+                  <canvas id="conv1-filter-4" width="150" height="150" class="w-full aspect-square block rounded-md pixel-canvas" role="img" aria-label="Pesos 5 por 5 del filtro 5 de Conv-1 en escala RdBu_r"></canvas>
+                </div>
+
+                <div id="conv1-tile-5" class="lenet-tile rounded-xl p-2 flex flex-col gap-1.5">
+                  <div class="flex items-center justify-between gap-1 font-mono text-[10px] leading-none">
+                    <span class="font-bold text-[#2ee6c5]">F6</span>
+                    <span id="conv1-role-5" class="text-[#9fb3c8]">b = −0.00</span>
+                  </div>
+                  <canvas id="conv1-filter-5" width="150" height="150" class="w-full aspect-square block rounded-md pixel-canvas" role="img" aria-label="Pesos 5 por 5 del filtro 6 de Conv-1 en escala RdBu_r"></canvas>
+                </div>
+              </div>
+
+              <!-- Leyenda divergente RdBu_r -->
+              <div class="space-y-1.5 pt-1 border-t border-[rgba(24,188,156,0.14)]">
+                <canvas
+                  id="rdbu-legend-canvas"
+                  width="256"
+                  height="16"
+                  class="colormap-legend-bar rounded-full border border-[rgba(240,246,252,0.14)]"
+                  aria-hidden="true"
+                ></canvas>
+                <div class="flex items-center justify-between font-mono text-[10px] text-[#9fb3c8]">
+                  <span id="rdbu-min-label">−0.40</span>
+                  <span class="text-[#6c8299]">0.00 · RdBu_r</span>
+                  <span id="rdbu-max-label">+0.40</span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Fila inferior: Predicción LeNet (Barras Softmax 0-9 + Número Predicho) -->
+          <div class="glass-card rounded-2xl p-4 sm:p-5 flex-1 flex flex-col justify-between gap-4">
+            <div class="space-y-0.5">
+              <div class="flex items-center justify-between gap-2">
+                <h2 class="text-base sm:text-lg font-bold text-[#f0f6fc]">
+                  Predicción LeNet
+                </h2>
+                <span class="font-mono text-[10px] uppercase tracking-wider text-[#9fb3c8]">
+                  Softmax · 10 clases
+                </span>
+              </div>
+              <p class="text-xs sm:text-sm text-[#9fb3c8]">
+                El número que predice la Red LeNet es:
+              </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-[1.28fr_0.72fr] gap-4 items-stretch flex-1">
+              <!-- Gráfico horizontal real de probabilidades (0-9, barras #18bc9c) -->
+              <div class="rounded-xl bg-[#091119]/85 border border-[rgba(24,188,156,0.16)] p-2.5 flex items-center">
+                <canvas
+                  id="probability-chart-canvas"
+                  class="prob-chart-canvas"
+                  role="img"
+                  aria-label="Gráfico de barras horizontal con las probabilidades reales Softmax de LeNet-5 para cada dígito del 0 al 9"
+                ></canvas>
+              </div>
+
+              <!-- Tarjeta enmarcada: Número Predicho -->
+              <div
+                id="predicted-digit-card"
+                class="prediction-card rounded-xl p-4 flex flex-col items-center justify-between text-center gap-3"
+              >
+                <span class="font-mono text-[11px] uppercase tracking-[0.14em] text-[#9fb3c8] font-semibold">
+                  Número Predicho
+                </span>
+
+                <span
+                  id="predicted-digit-value"
+                  class="prediction-digit font-mono text-7xl sm:text-[5.25rem] font-extrabold leading-none select-none tracking-tight"
+                >
+                  —
+                </span>
+
+                <div class="space-y-1.5 w-full">
+                  <div
+                    id="predicted-confidence"
+                    class="font-mono text-xs font-semibold px-2.5 py-1 rounded-full bg-[#091119]/90 border border-[rgba(24,188,156,0.22)] text-[#2ee6c5]"
+                  >
+                    Esperando trazo
+                  </div>
+                  <div id="predicted-latency" class="font-mono text-[10px] text-[#6c8299]">
+                    Inferencia local
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div id="prediction-live-region" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+          </div>
+
+        </div>
+
+        <!-- COLUMNA DERECHA: Mapas de Características — Capa Conv-1 (6 matrices 28x28 inferno) -->
+        <div class="lg:col-span-6 flex">
+          <div class="glass-card rounded-2xl p-4 sm:p-5 w-full flex flex-col justify-between gap-4">
+            <div class="flex flex-wrap items-start justify-between gap-2">
+              <div class="space-y-0.5">
+                <h2 class="text-base sm:text-lg font-bold text-[#f0f6fc]">
+                  Mapas de Características — Capa Conv-1
+                </h2>
+                <p class="text-xs text-[#9fb3c8]">
+                  Activaciones reales 28×28 post-ReLU de cada filtro (escala global <span class="font-mono text-[#f0f6fc]">inferno</span>)
+                </p>
+              </div>
+              <span
+                id="feature-max-badge"
+                class="font-mono text-[11px] px-2.5 py-1 rounded-full bg-[#091119]/90 border border-[rgba(24,188,156,0.22)] text-[#9fb3c8] shrink-0"
+              >
+                Escala global
+              </span>
+            </div>
+
+            <!-- Grilla 3 filas x 2 columnas de mapas grandes 28x28 -->
+            <div class="grid grid-cols-2 gap-3.5 flex-1 content-center">
+              <div id="feature-tile-0" class="lenet-tile rounded-xl p-2.5 flex flex-col gap-2">
+                <div class="flex items-center justify-between gap-2 font-mono text-[11px] leading-none">
+                  <span class="font-bold text-[#2ee6c5]">Mapa F1</span>
+                  <span id="feature-role-0" class="text-[#9fb3c8] text-[10px] truncate">Masa/Trazo</span>
+                </div>
+                <canvas
+                  id="feature-map-0"
+                  width="280"
+                  height="280"
+                  class="w-full max-w-[188px] mx-auto aspect-square block rounded-lg pixel-canvas"
+                  role="img"
+                  aria-label="Mapa de características 28 por 28 del filtro 1 en paleta inferno"
+                ></canvas>
+              </div>
+
+              <div id="feature-tile-1" class="lenet-tile rounded-xl p-2.5 flex flex-col gap-2">
+                <div class="flex items-center justify-between gap-2 font-mono text-[11px] leading-none">
+                  <span class="font-bold text-[#2ee6c5]">Mapa F2</span>
+                  <span id="feature-role-1" class="text-[#9fb3c8] text-[10px] truncate">Vertical Der.</span>
+                </div>
+                <canvas
+                  id="feature-map-1"
+                  width="280"
+                  height="280"
+                  class="w-full max-w-[188px] mx-auto aspect-square block rounded-lg pixel-canvas"
+                  role="img"
+                  aria-label="Mapa de características 28 por 28 del filtro 2 en paleta inferno"
+                ></canvas>
+              </div>
+
+              <div id="feature-tile-2" class="lenet-tile rounded-xl p-2.5 flex flex-col gap-2">
+                <div class="flex items-center justify-between gap-2 font-mono text-[11px] leading-none">
+                  <span class="font-bold text-[#2ee6c5]">Mapa F3</span>
+                  <span id="feature-role-2" class="text-[#9fb3c8] text-[10px] truncate">Diagonal SO</span>
+                </div>
+                <canvas
+                  id="feature-map-2"
+                  width="280"
+                  height="280"
+                  class="w-full max-w-[188px] mx-auto aspect-square block rounded-lg pixel-canvas"
+                  role="img"
+                  aria-label="Mapa de características 28 por 28 del filtro 3 en paleta inferno"
+                ></canvas>
+              </div>
+
+              <div id="feature-tile-3" class="lenet-tile rounded-xl p-2.5 flex flex-col gap-2">
+                <div class="flex items-center justify-between gap-2 font-mono text-[11px] leading-none">
+                  <span class="font-bold text-[#2ee6c5]">Mapa F4</span>
+                  <span id="feature-role-3" class="text-[#9fb3c8] text-[10px] truncate">Horizontal Inf.</span>
+                </div>
+                <canvas
+                  id="feature-map-3"
+                  width="280"
+                  height="280"
+                  class="w-full max-w-[188px] mx-auto aspect-square block rounded-lg pixel-canvas"
+                  role="img"
+                  aria-label="Mapa de características 28 por 28 del filtro 4 en paleta inferno"
+                ></canvas>
+              </div>
+
+              <div id="feature-tile-4" class="lenet-tile rounded-xl p-2.5 flex flex-col gap-2">
+                <div class="flex items-center justify-between gap-2 font-mono text-[11px] leading-none">
+                  <span class="font-bold text-[#2ee6c5]">Mapa F5</span>
+                  <span id="feature-role-4" class="text-[#9fb3c8] text-[10px] truncate">Horizontal Sup.</span>
+                </div>
+                <canvas
+                  id="feature-map-4"
+                  width="280"
+                  height="280"
+                  class="w-full max-w-[188px] mx-auto aspect-square block rounded-lg pixel-canvas"
+                  role="img"
+                  aria-label="Mapa de características 28 por 28 del filtro 5 en paleta inferno"
+                ></canvas>
+              </div>
+
+              <div id="feature-tile-5" class="lenet-tile rounded-xl p-2.5 flex flex-col gap-2">
+                <div class="flex items-center justify-between gap-2 font-mono text-[11px] leading-none">
+                  <span class="font-bold text-[#2ee6c5]">Mapa F6</span>
+                  <span id="feature-role-5" class="text-[#9fb3c8] text-[10px] truncate">Diagonal NE</span>
+                </div>
+                <canvas
+                  id="feature-map-5"
+                  width="280"
+                  height="280"
+                  class="w-full max-w-[188px] mx-auto aspect-square block rounded-lg pixel-canvas"
+                  role="img"
+                  aria-label="Mapa de características 28 por 28 del filtro 6 en paleta inferno"
+                ></canvas>
+              </div>
+            </div>
+
+            <!-- Leyenda cromática compartida inferno -->
+            <div class="space-y-1.5 pt-2.5 border-t border-[rgba(24,188,156,0.14)]">
+              <canvas
+                id="inferno-legend-canvas"
+                width="256"
+                height="16"
+                class="colormap-legend-bar rounded-full border border-[rgba(240,246,252,0.14)]"
+                aria-hidden="true"
+              ></canvas>
+              <div class="flex items-center justify-between gap-2 font-mono text-[10px] text-[#9fb3c8]">
+                <span>0.00 (inactivo)</span>
+                <span class="text-[#6c8299] text-center">Escala global compartida [0, máx]</span>
+                <span id="inferno-max-label">máx</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- =================================================================
+           SECCIÓN INFERIOR: Funcionamiento de la Red Convolucional LeNet
+           ================================================================= -->
+      <article aria-labelledby="lenet-theory-heading" class="glass-card rounded-2xl p-6 sm:p-8 lg:p-10 space-y-8">
+        <header class="space-y-3 border-b border-[rgba(24,188,156,0.16)] pb-6">
+          <p class="font-mono text-xs uppercase tracking-[0.2em] text-[#2ee6c5] font-semibold">
+            Fundamento Técnico y Arquitectónico
+          </p>
+          <h2 id="lenet-theory-heading" class="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#f0f6fc]">
+            Funcionamiento de la Red Convolucional LeNet
+          </h2>
+          <p class="text-sm sm:text-base text-[#9fb3c8] leading-relaxed max-w-4xl">
+            Más allá de la demostración interactiva, LeNet-5 encapsula decisiones matemáticas y de ingeniería que dieron origen a la visión por computador moderna. A continuación se sintetizan su genealogía, la evolución del campo receptivo, las diferencias poco divulgadas frente a la publicación original de 1998 y los principios de interpretabilidad aplicados en los mapas superiores.
+          </p>
+        </header>
+
+        <!-- Bloques técnicos concisos y rigurosos -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-x-9 gap-y-7 text-sm sm:text-[15px] text-[#9fb3c8] leading-relaxed">
+
+          <section class="space-y-2.5">
+            <h3 class="text-base sm:text-lg font-bold text-[#f0f6fc]">
+              1. De la corteza visual a la primera CNN entrenable (1958–1998)
+            </h3>
+            <p>
+              Las Redes Neuronales Convolucionales trasladan al cálculo numérico dos principios descubiertos por <strong class="text-[#f0f6fc]">David Hubel y Torsten Wiesel (1958–1959)</strong> en la corteza visual: los <em>campos receptivos locales</em> solapados y el <em>procesamiento jerárquico</em> de bordes simples hacia formas compuestas. <strong class="text-[#f0f6fc]">Kunihiko Fukushima (1980)</strong> tradujo esa organización en el <em>Neocognitrón</em>, precursor estructural sin retropropagación. Entre 1989 y 1998, <strong class="text-[#f0f6fc]">Yann LeCun</strong> y su equipo en AT&amp;T Labs integraron esa jerarquía con el aprendizaje por gradientes de extremo a extremo —evolucionando desde <span class="font-mono text-[#f0f6fc]">LeNet-1</span> (1989) y <span class="font-mono text-[#f0f6fc]">LeNet-4</span> hasta <strong class="text-[#f0f6fc]">LeNet-5 (1998)</strong>, de ahí el número cinco— para leer códigos postales y cheques bancarios a escala industrial.
+            </p>
+          </section>
+
+          <section class="space-y-2.5">
+            <h3 class="text-base sm:text-lg font-bold text-[#f0f6fc]">
+              2. Principio piramidal y crecimiento del campo receptivo
+            </h3>
+            <p>
+              LeNet-5 inauguró el patrón piramidal que aún rige a las CNN: la resolución espacial se reduce progresivamente (<span class="font-mono text-[#f0f6fc]">28×28 → 14×14 → 10×10 → 5×5</span>) mientras la profundidad semántica aumenta (<span class="font-mono text-[#f0f6fc]">1 → 6 → 16</span> canales), comprimiendo <span class="font-mono text-[#f0f6fc]">784</span> píxeles crudos en <span class="font-mono text-[#f0f6fc]">400</span> rasgos locales. Conforme avanza la señal, el <strong class="text-[#f0f6fc]">campo receptivo teórico</strong> que observa cada celda crece de forma exacta mediante la recurrencia <span class="font-mono text-[#2ee6c5]">r<sub>l</sub> = r<sub>l−1</sub> + (k<sub>l</sub> − 1)·j<sub>l−1</sub></span>: pasa de <span class="font-mono text-[#f0f6fc]">5×5</span> en <span class="font-mono text-[#f0f6fc]">conv-1</span> a <span class="font-mono text-[#f0f6fc]">6×6</span> tras <span class="font-mono text-[#f0f6fc]">pooling-1</span>, salta a <span class="font-mono text-[#f0f6fc]">14×14</span> en <span class="font-mono text-[#f0f6fc]">conv-2</span> y alcanza <span class="font-mono text-[#f0f6fc]">16×16</span> píxeles en <span class="font-mono text-[#f0f6fc]">pooling-2</span> antes de integrar el <span class="font-mono text-[#f0f6fc]">100%</span> de la escena en el bloque denso (<span class="font-mono text-[#f0f6fc]">Flatten(400) → FC1(120) → FC2(84) → Softmax(10)</span>).
+            </p>
+          </section>
+
+          <section class="space-y-2.5">
+            <h3 class="text-base sm:text-lg font-bold text-[#f0f6fc]">
+              3. LeNet-5 original (1998) frente a la versión modernizada
+            </h3>
+            <p>
+              La LeNet-5 publicada por LeCun, Bottou, Bengio y Haffner en 1998 contenía detalles de ingeniería que hoy rara vez se documentan. Tenía exactamente <strong class="text-[#f0f6fc]">60,000 parámetros entrenables</strong> (más <span class="font-mono text-[#f0f6fc]">840</span> valores fijos), centraba el dígito de <span class="font-mono text-[#f0f6fc]">28×28</span> en un lienzo <span class="font-mono text-[#f0f6fc]">32×32</span> (algebraicamente equivalente a <span class="font-mono text-[#f0f6fc]">padding="same"</span> con <span class="font-mono text-[#f0f6fc]">p = 2</span> por lado), usaba activación tangente hiperbólica escalada <span class="font-mono text-[#2ee6c5]">1.7159·tanh(2a/3)</span> y capas de submuestreo promedio (<span class="font-mono text-[#f0f6fc]">S2</span> y <span class="font-mono text-[#f0f6fc]">S4</span>) con peso <span class="font-mono text-[#f0f6fc]">β</span> y sesgo <span class="font-mono text-[#f0f6fc]">b</span> entrenables. Para ahorrar cómputo en CPU y romper simetría, <span class="font-mono text-[#f0f6fc]">C3</span> aplicaba conectividad dispersa asimétrica (6 filtros leían 3 mapas, 9 leían 4 y 1 leía los 6), y <span class="font-mono text-[#f0f6fc]">F6</span> tenía exactamente <strong class="text-[#f0f6fc]">84 neuronas</strong> porque cada dígito objetivo era una plantilla bitmap de <span class="font-mono text-[#f0f6fc]">7×12 = 84</span> píxeles evaluada por 10 unidades RBF euclidianas, no Softmax.
+            </p>
+          </section>
+
+          <section class="space-y-2.5">
+            <h3 class="text-base sm:text-lg font-bold text-[#f0f6fc]">
+              4. De la receta de 1998 al modelo en ejecución en tu navegador
+            </h3>
+            <p>
+              En 1998 la red se entrenó durante 20 épocas en CPU con <span class="font-mono text-[#f0f6fc]">batch_size = 1</span> y el optimizador <em>Stochastic Diagonal Levenberg-Marquardt</em>, logrando <strong class="text-[#f0f6fc]">99.05%</strong> de exactitud en MNIST sin aumentación (<span class="font-mono text-[#f0f6fc]">0.95%</span> de error) y <strong class="text-[#f0f6fc]">99.20%</strong> con distorsiones afines. En este laboratorio ejecutamos la arquitectura modernizada (<span class="font-mono text-[#f0f6fc]">ReLU</span>, <span class="font-mono text-[#f0f6fc]">MaxPooling2D</span>, <span class="font-mono text-[#f0f6fc]">conv-2</span> densa, <span class="font-mono text-[#f0f6fc]">Softmax</span> y <span class="font-mono text-[#f0f6fc]">Adam</span>), entrenada en Keras 3 respetando la partición estricta <span class="font-mono text-[#2ee6c5]">50,000 entrenamiento → 10,000 validación → 10,000 prueba intacta</span>. La línea base sin aumentación alcanza <span class="font-mono text-[#f0f6fc]">99.10%</span> en prueba; incorporando distorsiones afines suaves solo en entrenamiento, el modelo desplegado logra <strong class="text-[#2ee6c5]">99.32%</strong> (<span class="font-mono text-[#f0f6fc]">loss = 0.0204</span>, solo <span class="font-mono text-[#f0f6fc]">68</span> errores de <span class="font-mono text-[#f0f6fc]">10,000</span>) con <span class="font-mono text-[#f0f6fc]">61,706</span> pesos (<span class="font-mono text-[#f0f6fc]">241 KB</span>).
+            </p>
+          </section>
+
+          <section class="space-y-2.5">
+            <h3 class="text-base sm:text-lg font-bold text-[#f0f6fc]">
+              5. Normalización, kernels impares 5×5 y el cuello de botella del 95.83%
+            </h3>
+            <p>
+              Antes de entrar a <span class="font-mono text-[#f0f6fc]">conv-1</span>, cada píxel se normaliza de <span class="font-mono text-[#f0f6fc]">[0, 255]</span> a <span class="font-mono text-[#f0f6fc]">[0, 1]</span>: dejar valores crudos multiplica el gradiente de los pesos hasta <span class="font-mono text-[#f0f6fc]">255×</span> sin escalar el del sesgo, generando una distorsión de curvatura de <strong class="text-[#f0f6fc]">255² ≈ 65,025×</strong> en la superficie de pérdida; además, con el fondo negro en <span class="font-mono text-[#f0f6fc]">0</span>, los pesos negativos solo restan cuando cae trazo blanco sobre ellos. Los filtros impares (<span class="font-mono text-[#f0f6fc]">5×5</span>) garantizan un píxel central exacto y relleno simétrico, evitando el desplazamiento de medio píxel por capa que inducen los kernels pares con <span class="font-mono text-[#f0f6fc]">stride = 1</span>. Aunque dos capas <span class="font-mono text-[#f0f6fc]">3×3</span> igualan un campo <span class="font-mono text-[#f0f6fc]">5×5</span> con <span class="font-mono text-[#f0f6fc]">28%</span> menos pesos (<span class="font-mono text-[#f0f6fc]">18C²</span> vs. <span class="font-mono text-[#f0f6fc]">25C²</span>), en 1998 sin ReLU ni BatchNorm profundizar agravaba el desvanecimiento de gradientes. Por último, el <strong class="text-[#f0f6fc]">95.83%</strong> de los parámetros de LeNet se concentra en las capas densas (<span class="font-mono text-[#f0f6fc]">77.98%</span> solo en <span class="font-mono text-[#f0f6fc]">FC1</span>), un hallazgo que llevó años después a <em>Global Average Pooling</em> (reduciendo parámetros entrenables en <strong class="text-[#f0f6fc]">72.8%</strong> en nuestra variante <span class="font-mono text-[#f0f6fc]">Mini_CNN_3x3_GAP</span> de <span class="font-mono text-[#f0f6fc]">16,794</span> parámetros).
+            </p>
+          </section>
+
+          <section class="space-y-2.5">
+            <h3 class="text-base sm:text-lg font-bold text-[#f0f6fc]">
+              6. Interpretabilidad real (XAI) en primera capa y su límite en Conv-2
+            </h3>
+            <p>
+              Cada posición de <span class="font-mono text-[#f0f6fc]">Conv2D</span> calcula una <strong class="text-[#f0f6fc]">correlación cruzada</strong> —el producto interno de Frobenius <span class="font-mono text-[#2ee6c5]">⟨W, P⟩<sub>F</sub> + b</span> sin voltear el kernel <span class="font-mono text-[#f0f6fc]">180°</span>; la rotación aparece únicamente al propagar gradientes hacia atrás en <em>backpropagation</em>—. Por eso los 6 filtros se muestran en paleta divergente <span class="font-mono text-[#f0f6fc]">RdBu_r</span> centrada simétricamente en <span class="font-mono text-[#f0f6fc]">0.00</span> (rojo positivo exige trazo, azul negativo lo inhibe, blanco lo ignora), mientras los 6 mapas post-ReLU emplean <span class="font-mono text-[#f0f6fc]">inferno</span> bajo una <strong class="text-[#f0f6fc]">única escala global compartida [0, máx]</strong> para evitar inflar artificialmente filtros con baja activación. Esta lectura directa funciona únicamente en <span class="font-mono text-[#f0f6fc]">conv-1</span> sobre píxeles reales: a partir de <span class="font-mono text-[#f0f6fc]">conv-2</span> (<span class="font-mono text-[#f0f6fc]">16</span> volúmenes <span class="font-mono text-[#f0f6fc]">5×5×6</span> = <span class="font-mono text-[#f0f6fc]">96</span> submatrices sobre mapas abstractos), la interpretabilidad visual cruda desaparece y da paso a técnicas como <em>Grad-CAM</em>, <em>Integrated Gradients</em> y métricas de norma y <em>Dead ReLU</em>.
+            </p>
+          </section>
+
+        </div>
+
+        <!-- Tabla arquitectónica compacta del modelo en ejecución -->
+        <div class="space-y-3 pt-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-sm sm:text-base font-bold text-[#f0f6fc]">
+              Arquitectura exacta ejecutándose en el navegador (<span class="font-mono text-[#2ee6c5]">LeNet5_Produccion</span>)
+            </h3>
+            <span class="font-mono text-[11px] text-[#9fb3c8]">
+              Convolucionales: 2,572 (4.17%) · Densas: 59,134 (95.83%)
+            </span>
+          </div>
+
+          <div class="overflow-x-auto rounded-xl border border-[rgba(24,188,156,0.18)] bg-[#091119]/80">
+            <table class="arch-table w-full text-left border-collapse font-mono text-xs">
+              <thead class="bg-[#0e1b28]">
+                <tr>
+                  <th scope="col" class="px-4 py-3">Capa</th>
+                  <th scope="col" class="px-4 py-3">Operación</th>
+                  <th scope="col" class="px-4 py-3">Salida</th>
+                  <th scope="col" class="px-4 py-3">Campo receptivo</th>
+                  <th scope="col" class="px-4 py-3 text-right">Parámetros</th>
+                  <th scope="col" class="px-4 py-3 text-right">% del total</th>
+                </tr>
+              </thead>
+              <tbody class="text-[#9fb3c8]">
+                <tr>
+                  <td class="px-4 py-2.5 text-[#f0f6fc] font-semibold">entrada_mnist</td>
+                  <td class="px-4 py-2.5">InputLayer (normalizado [0, 1])</td>
+                  <td class="px-4 py-2.5">28 × 28 × 1</td>
+                  <td class="px-4 py-2.5">1 × 1</td>
+                  <td class="px-4 py-2.5 text-right">0</td>
+                  <td class="px-4 py-2.5 text-right">0.00%</td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-2.5 text-[#2ee6c5] font-semibold">conv-1</td>
+                  <td class="px-4 py-2.5">Conv2D · 6×(5×5), same (p=2), ReLU</td>
+                  <td class="px-4 py-2.5">28 × 28 × 6</td>
+                  <td class="px-4 py-2.5">5 × 5</td>
+                  <td class="px-4 py-2.5 text-right text-[#f0f6fc]">156</td>
+                  <td class="px-4 py-2.5 text-right">0.25%</td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-2.5 text-[#f0f6fc]">pooling-1</td>
+                  <td class="px-4 py-2.5">MaxPooling2D · 2×2, s=2</td>
+                  <td class="px-4 py-2.5">14 × 14 × 6</td>
+                  <td class="px-4 py-2.5">6 × 6</td>
+                  <td class="px-4 py-2.5 text-right">0</td>
+                  <td class="px-4 py-2.5 text-right">0.00%</td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-2.5 text-[#2ee6c5] font-semibold">conv-2</td>
+                  <td class="px-4 py-2.5">Conv2D · 16×(5×5×6), valid (p=0), ReLU</td>
+                  <td class="px-4 py-2.5">10 × 10 × 16</td>
+                  <td class="px-4 py-2.5">14 × 14</td>
+                  <td class="px-4 py-2.5 text-right text-[#f0f6fc]">2,416</td>
+                  <td class="px-4 py-2.5 text-right">3.92%</td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-2.5 text-[#f0f6fc]">pooling-2</td>
+                  <td class="px-4 py-2.5">MaxPooling2D · 2×2, s=2</td>
+                  <td class="px-4 py-2.5">5 × 5 × 16</td>
+                  <td class="px-4 py-2.5">16 × 16</td>
+                  <td class="px-4 py-2.5 text-right">0</td>
+                  <td class="px-4 py-2.5 text-right">0.00%</td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-2.5 text-[#f0f6fc]">aplanado</td>
+                  <td class="px-4 py-2.5">Flatten (3D → 1D)</td>
+                  <td class="px-4 py-2.5">400</td>
+                  <td class="px-4 py-2.5">28 × 28 (global)</td>
+                  <td class="px-4 py-2.5 text-right">0</td>
+                  <td class="px-4 py-2.5 text-right">0.00%</td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-2.5 text-[#f0f6fc] font-semibold">FC1</td>
+                  <td class="px-4 py-2.5">Dense · 120 neuronas, ReLU</td>
+                  <td class="px-4 py-2.5">120</td>
+                  <td class="px-4 py-2.5">28 × 28 (global)</td>
+                  <td class="px-4 py-2.5 text-right text-[#f0f6fc]">48,120</td>
+                  <td class="px-4 py-2.5 text-right text-[#2ee6c5]">77.98%</td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-2.5 text-[#f0f6fc] font-semibold">FC2</td>
+                  <td class="px-4 py-2.5">Dense · 84 neuronas, ReLU</td>
+                  <td class="px-4 py-2.5">84</td>
+                  <td class="px-4 py-2.5">28 × 28 (global)</td>
+                  <td class="px-4 py-2.5 text-right text-[#f0f6fc]">10,164</td>
+                  <td class="px-4 py-2.5 text-right">16.47%</td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-2.5 text-[#2ee6c5] font-semibold">output</td>
+                  <td class="px-4 py-2.5">Dense · 10 neuronas, Softmax</td>
+                  <td class="px-4 py-2.5">10</td>
+                  <td class="px-4 py-2.5">28 × 28 (global)</td>
+                  <td class="px-4 py-2.5 text-right text-[#f0f6fc]">850</td>
+                  <td class="px-4 py-2.5 text-right">1.38%</td>
+                </tr>
+              </tbody>
+              <tfoot class="text-[#f0f6fc] font-bold">
+                <tr>
+                  <td class="px-4 py-3" colspan="2">TOTAL ENTRENABLE (LeNet-5 Modernizada)</td>
+                  <td class="px-4 py-3">10 probabilidades</td>
+                  <td class="px-4 py-3 text-[#2ee6c5]">99.32% test acc</td>
+                  <td class="px-4 py-3 text-right text-[#2ee6c5]">61,706</td>
+                  <td class="px-4 py-3 text-right text-[#2ee6c5]">100.00%</td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+        </div>
+
+        <!-- Bloque CTA final hacia el Jupyter Notebook completo en GitHub -->
+        <aside class="rounded-2xl bg-[#091119]/90 border border-[rgba(24,188,156,0.3)] p-5 sm:p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-5">
+          <div class="space-y-1.5 max-w-2xl">
+            <p class="font-mono text-[11px] uppercase tracking-[0.18em] text-[#2ee6c5] font-semibold">
+              Código fuente reproducible · Keras 3 + Auditoría XAI
+            </p>
+            <h3 class="text-base sm:text-lg font-bold text-[#f0f6fc]">
+              Explora el Jupyter Notebook completo en GitHub
+            </h3>
+            <p class="text-xs sm:text-sm text-[#9fb3c8] leading-relaxed">
+              Consulta el informe técnico completo con derivaciones matemáticas, curvas de aprendizaje, matriz de confusión, auditoría XAI de los 6 filtros (incluyendo la prueba de calibración del círculo 360°), la comparativa frente a <span class="font-mono text-[#f0f6fc]">Mini_CNN_3x3_GAP</span> (−72.8% parámetros) y la exportación exacta a TensorFlow.js.
+            </p>
+          </div>
+
+          <a
+            href="https://github.com/Andersoncrs/Red-Convolucional-LeNet5-MNIST/blob/main/Red_Convolucional_LeNet5_MNIST.ipynb"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center gap-2.5 px-5 py-3 rounded-xl bg-[#18bc9c] text-[#0a1118] text-sm font-bold hover:bg-[#2ee6c5] transition-colors shrink-0 shadow-lg shadow-[#18bc9c]/20"
+          >
+            <svg viewBox="0 0 24 24" fill="currentColor" class="w-4 h-4 shrink-0" aria-hidden="true">
+              <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z" />
+            </svg>
+            <span>Abrir Notebook en GitHub</span>
+            <svg viewBox="0 0 20 20" fill="none" class="w-4 h-4 shrink-0" aria-hidden="true">
+              <path
+                d="M7.5 5.5h7v7m0-7-9 9"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </a>
+        </aside>
+      </article>
+
+    </div>
+  </main>
+
+  <!-- Footer minimalista -->
+  <footer class="relative z-10 border-t border-[rgba(24,188,156,0.16)] bg-[#0a1118]/80 backdrop-blur-md">
+    <div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col md:flex-row items-center justify-between gap-4 text-center md:text-left">
+      <div class="flex items-center gap-3">
+        <picture class="shrink-0 block">
+          <source srcset="/brand/td-monogram-dark.webp" type="image/webp" />
+          <img
+            src="/brand/td-monogram-dark.png"
+            alt=""
+            aria-hidden="true"
+            width="316"
+            height="192"
+            class="h-7 w-auto block"
+            loading="lazy"
+            decoding="async"
+          />
+        </picture>
+        <div class="text-base text-[#f0f6fc]">
+          <span class="font-extrabold">todo</span><span class="font-light">en</span><span class="font-extrabold">datos</span><span class="font-light text-[#18bc9c]">.com</span>
+        </div>
+      </div>
+
+      <p class="text-xs sm:text-sm text-[#9fb3c8]">
+        Portafolio y laboratorio interactivo de Ciencia de Datos, Machine Learning y Deep Learning.
+      </p>
+
+      <div class="font-mono text-xs text-[#6c8299]">
+        © 2026 todoendatos.com
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="/src/lenet/main.ts"></script>
+</body>
+</html>
